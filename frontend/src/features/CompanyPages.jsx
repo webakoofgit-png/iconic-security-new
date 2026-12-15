@@ -1,31 +1,44 @@
-import { ArrowUpRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Award, CheckCircle2, MapPin, Phone, Quote, ShieldCheck } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { consultation, services } from '../app/navigation';
 import { Page } from './Pages';
+import {
+  additionalServices,
+  companyContact,
+  companyCredentials,
+  companyIntroduction,
+  companyStats,
+  companyValues,
+  founderThoughts,
+  homeDifferentiators,
+  industriesServed,
+  whyUsPillars,
+} from './clientCopy';
 import './companyPages.css';
 
 const serviceNames = services.map(({ title }) => title);
 
 const articles = [
   {
-    title: 'Planning security coverage for a new site',
-    body: 'List staff and visitor entrances, delivery points and areas that need after-hours access. Note who handles visitor sign-in, shift handovers and incident escalation. Share these details during the site review.',
+    title: 'Planning security coverage & QRT deployment for a new site',
+    body: 'Map staff and visitor gates, material loading bays, and after-hours zones. Identify where static guards, mobile patrols, or a 3-shift Quick Reaction Team should be stationed and define escalation protocols.',
     service: services[0],
   },
   {
-    title: 'Preparing for a pest control inspection',
-    body: 'Record where and when activity was noticed. Identify rooms that need access and share relevant details about occupancy, pets and operating hours with the inspection team.',
+    title: 'Preparing for a pest control inspection & preventive plan',
+    body: 'Note signs of cockroach, termite, rodent, bed-bug, or wood-borer activity across residences, warehouses, hotels, or commercial complexes so technicians can inspect entry points and schedule targeted treatment.',
     service: services[2],
   },
   {
-    title: 'What to include in a CCTV brief',
-    body: 'List the entrances, loading areas and shared spaces that need coverage. Decide who needs access to live feeds and recordings, and flag any existing cameras or network equipment.',
+    title: 'What to include in a CCTV & control-room brief',
+    body: 'List entrances, construction perimeters, parking zones, and cash-handling areas that need live monitoring, wireless cameras, or playback retention aligned with on-site guards.',
     service: services[3],
   },
 ];
 
 function Action({ to, children }) {
-  return <Link className="button" to={to}>{children}<ArrowUpRight size={16} aria-hidden="true" /></Link>;
+  return <Link className="button button-gold" to={to}>{children}<ArrowUpRight size={16} aria-hidden="true" /></Link>;
 }
 
 function ServiceCards() {
@@ -33,7 +46,9 @@ function ServiceCards() {
     <div className="company-grid">
       {services.map(({ path, title, description }) => (
         <article className="company-card" key={path}>
-          <h2>{title}</h2><p>{description}</p><Link to={path}>Explore {title}</Link>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <Link className="card-link" to={path}>Explore {title} <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </article>
       ))}
     </div>
@@ -42,26 +57,107 @@ function ServiceCards() {
 
 function About() {
   return (
-    <Page title="About Us" heading="About Iconic Security">
-      <p>Iconic Security Services Pvt. Ltd. brings together on-site security, facility support, pest management and surveillance planning for businesses and managed properties.</p>
-      <div className="company-grid">
-        <article className="company-card"><h2>Our mission</h2><p>Help property teams plan dependable site support around their people, premises and operating hours.</p></article>
-        <article className="company-card"><h2>How we plan each engagement</h2><p>Review the premises, agree the service scope and define who is responsible for daily work, reporting and escalation.</p></article>
-        <article className="company-card"><h2>Quality and supervision</h2><p>Set expectations for coverage, supervision and feedback before work begins, then review issues with the people responsible for the site.</p></article>
+    <Page
+      title="About Us"
+      heading={companyContact.legalName}
+      eyebrow="Established 2007 · Pune, Maharashtra"
+    >
+      <p>{companyIntroduction}</p>
+
+      <div className="company-stats-row">
+        {companyStats.map(({ value, label, detail }) => (
+          <div className="company-stat" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+            <p>{detail}</p>
+          </div>
+        ))}
       </div>
-      <Action to="/company-profile">View company profile</Action>
+
+      <section className="founder-spotlight" aria-labelledby="founder-heading">
+        <div className="founder-meta">
+          <p className="panel-eyebrow"><Award size={15} aria-hidden="true" /> Thoughts of Founder</p>
+          <h2 id="founder-heading">{companyContact.founder.name}</h2>
+          <p className="founder-role">{companyContact.founder.title}</p>
+          <p className="founder-exp">{companyContact.founder.experience}</p>
+          <p className="founder-motto"><Quote size={16} aria-hidden="true" /> {companyContact.motto}</p>
+        </div>
+        <div className="founder-body">
+          {founderThoughts.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+      </section>
+
+      <section className="company-section" aria-labelledby="values-heading">
+        <h2 id="values-heading">Mission, Vision &amp; Operational Standards</h2>
+        <div className="company-grid">
+          {companyValues.map(([title, description]) => (
+            <article className="company-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="company-section" aria-labelledby="credentials-heading">
+        <h2 id="credentials-heading">Statutory Licensing &amp; Credentials</h2>
+        <div className="company-grid">
+          {companyCredentials.map(({ title, detail }) => (
+            <article className="company-card company-card-accent" key={title}>
+              <ShieldCheck size={22} aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="company-section" aria-labelledby="why-us-heading">
+        <h2 id="why-us-heading">Why Us</h2>
+        <div className="company-grid">
+          {whyUsPillars.map(([title, description]) => (
+            <article className="company-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <Action to="/company-profile">View printable company profile</Action>
     </Page>
   );
 }
 
 function Clientele() {
   return (
-    <Page title="Clientele" heading="Who we work with">
-      <p>Explore typical service requirements by property type. Client names and project details are published with permission.</p>
+    <Page
+      title="Clientele"
+      heading="250+ clients across India"
+      eyebrow="Pan-India Sector Coverage"
+    >
+      <p>
+        Serving leading corporate houses, manufacturing plants, multinationals, banks, and government institutions
+        across {companyContact.regions.join(', ')}.
+      </p>
+
+      <ul className="pill-cloud company-sector-pills">
+        {industriesServed.map((industry) => <li key={industry}>{industry}</li>)}
+      </ul>
+
       <div className="company-grid">
-        <article className="company-card"><h2>Offices and commercial properties</h2><p>Visitor access, guard deployment, daily cleaning and CCTV coverage for shared areas.</p></article>
-        <article className="company-card"><h2>Industrial sites and warehouses</h2><p>Vehicle access, gatehouse procedures, shift handovers and facility support around operating hours.</p></article>
-        <article className="company-card"><h2>Residential communities</h2><p>Entry management, common-area care and inspection-led pest management.</p></article>
+        <article className="company-card">
+          <h3>Corporate Offices, IT &amp; Commercial Complexes</h3>
+          <p>Static guarding, reception &amp; help-desk staffing, executive protection, centralized parking, housekeeping, and 24&times;7 CCTV monitoring.</p>
+        </article>
+        <article className="company-card">
+          <h3>Industrial Plants, Warehouses &amp; Construction</h3>
+          <p>Vehicle &amp; material gate checks, contractual staff frisking, mobile patrols, wireless CCTV, fire fighting drills, and mechanized sweeping.</p>
+        </article>
+        <article className="company-card">
+          <h3>Banking, Retail, Hospitality &amp; Residential</h3>
+          <p>Cash &amp; gold-in-transit, ATM caretaking, female security personnel, dog squads, guest-house pantry, property management, and pest control.</p>
+        </article>
       </div>
       <Action to={consultation.path}>Discuss your site</Action>
     </Page>
@@ -70,12 +166,18 @@ function Clientele() {
 
 function Media() {
   return (
-    <Page title="News & Media" heading="Media centre">
-      <p>Practical guides for preparing your property’s service brief.</p>
+    <Page
+      title="News & Media"
+      heading="Operational guides & media centre"
+      eyebrow="Site Planning Resources"
+    >
+      <p>Practical checklists to prepare your site brief for security deployment, facility management, pest control, or surveillance.</p>
       <div className="company-grid">
         {articles.map(({ title, body, service }) => (
           <article className="company-card" key={title}>
-            <h2>{title}</h2><p>{body}</p><Link to={service.path}>Explore {service.title}</Link>
+            <h3>{title}</h3>
+            <p>{body}</p>
+            <Link className="card-link" to={service.path}>Explore {service.title} <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </article>
         ))}
       </div>
@@ -85,15 +187,35 @@ function Media() {
 
 function Careers() {
   return (
-    <Page title="Careers" heading="Careers and recruitment">
-      <p>Explore the teams behind Iconic’s security and facilities services and what to prepare for a future application.</p>
+    <Page
+      title="Careers"
+      heading="Join our 10,000+ strong workforce"
+      eyebrow="Respect, Training & Discipline"
+    >
+      <p>
+        At {companyContact.legalName}, our staff are treated with respect and supported through structured induction,
+        post-wise training, and statutory compliance including EPF &amp; ESI coverage.
+      </p>
       <div className="company-grid">
-        <article className="company-card"><h2>Security operations</h2><p>Site guarding, access coordination, shift supervision and incident reporting.</p></article>
-        <article className="company-card"><h2>Facility services</h2><p>Housekeeping, routine facility support and team supervision.</p></article>
-        <article className="company-card"><h2>Technical services</h2><p>Camera installation, surveillance support and equipment maintenance.</p></article>
+        <article className="company-card">
+          <h3>Security Operations &amp; QRT</h3>
+          <p>Static guards, armed gunmen, female security staff, bouncers, mobile patrol drivers, shift supervisors, and QRT units.</p>
+        </article>
+        <article className="company-card">
+          <h3>Facility &amp; Engineering Services</h3>
+          <p>Housekeeping teams, pantry &amp; guest-house caretakers, electricians, plumbers, carpenters, landscapers, and pest technicians.</p>
+        </article>
+        <article className="company-card">
+          <h3>Fire Safety, Banking &amp; Technical</h3>
+          <p>Trained fire fighters, cash-van crew, note-processing operators, CCTV technicians, and back-office/help-desk coordinators.</p>
+        </article>
       </div>
       <section className="company-note">
-        <h2>Current openings</h2><p>There are currently no advertised vacancies. When roles are posted, have your CV, work history and preferred location ready.</p>
+        <h3>Recruitment standards &amp; enquiry</h3>
+        <p>
+          All candidates undergo multi-level background verification, HR screening, and post-wise training.
+          For recruitment enquiries, call our operations desk at <a href={companyContact.phoneHref}><strong>{companyContact.phone}</strong></a> or send your profile via Contact Us.
+        </p>
       </section>
     </Page>
   );
@@ -101,23 +223,68 @@ function Careers() {
 
 function CompanyProfile() {
   return (
-    <Page title="Company Profile">
-      <p>Iconic Security Services Pvt. Ltd. provides integrated support for workplaces, industrial sites and residential properties.</p>
-      <ServiceCards />
-      <p>Engagements begin with a review of premises, operating hours and responsibilities. Service coverage and reporting arrangements are agreed for each site.</p>
-      <button type="button" className="button company-print" onClick={() => window.print()}>Print or save profile as PDF</button>
+    <Page
+      title="Company Profile"
+      heading={companyContact.legalName}
+      eyebrow="ISO 9001 · PSARA Licensed · Est. 2007"
+    >
+      <p>{companyIntroduction}</p>
+
+      <div className="company-stats-row">
+        {companyStats.map(({ value, label, detail }) => (
+          <div className="company-stat" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+            <p>{detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <section className="company-section">
+        <h2>Core Services</h2>
+        <ServiceCards />
+      </section>
+
+      <section className="company-section">
+        <h2>Specialized Divisions</h2>
+        <div className="company-grid">
+          {additionalServices.map(([title, description]) => (
+            <article className="company-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="company-section">
+        <h2>Key Operational Highlights</h2>
+        <div className="company-grid">
+          {homeDifferentiators.map(({ title, description }) => (
+            <article className="company-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <button type="button" className="button button-gold company-print" onClick={() => window.print()}>
+        Print or save profile as PDF
+      </button>
     </Page>
   );
 }
 
 const requests = {
-  contact: { title: 'Contact Us', intro: 'Prepare a message about your site, a service, or a general question.', label: 'Download message' },
-  enquiry: { title: consultation.title, intro: 'Share your priorities and site details in a brief for a service consultation.', label: 'Download enquiry brief' },
-  quotation: { title: 'Request a Quotation', intro: 'Prepare the service scope for a quotation. Pricing depends on coverage, staffing and site requirements.', label: 'Download quotation request' },
+  contact: { title: 'Contact Us', intro: 'Reach our operations desk or prepare a message about your site, security coverage, or facility requirement.', label: 'Download & prepare message' },
+  enquiry: { title: consultation.title, intro: 'Share your priorities and site details to schedule a risk survey and service consultation.', label: 'Download enquiry brief' },
+  quotation: { title: 'Request a Quotation', intro: 'Prepare your service scope for a tailored quotation based on shifts, posts, and site requirements.', label: 'Download quotation request' },
 };
 
 function RequestPage({ kind }) {
   const [search] = useSearchParams();
+  const [submitted, setSubmitted] = useState(false);
   const { title, intro, label } = requests[kind];
   const selected = services.find(({ path }) => path === '/services/' + search.get('service'));
   const quotation = kind === 'quotation';
@@ -132,28 +299,88 @@ function RequestPage({ kind }) {
     link.download = 'iconic-security-' + kind + '.txt';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setSubmitted(true);
   }
 
   return (
-    <Page title={title}>
+    <Page title={title} eyebrow="24×7 Operations & Client Support">
       <p>{intro}</p>
-      <p id="request-instructions">Download a copy to share with your Iconic Security contact. This form prepares a file on your device.</p>
-      <form className="company-form" onSubmit={downloadRequest} aria-describedby="request-instructions">
-        <label>Full name<input name="Name" autoComplete="name" required maxLength={120} /></label>
-        <label>Email<input name="Email" type="email" autoComplete="email" required maxLength={254} /></label>
-        <label>Company<input name="Company" autoComplete="organization" maxLength={120} /></label>
-        <label>Phone<input name="Phone" type="tel" autoComplete="tel" maxLength={40} /></label>
-        <label>Site location<input name="Location" maxLength={160} required={quotation} /></label>
-        <label>Service<select key={selected?.path} name="Service" defaultValue={selected?.title ?? ''} required={quotation}>
-          <option value="">Select a service</option>
-          {serviceNames.map((name) => <option key={name}>{name}</option>)}
-        </select></label>
-        {quotation && <label className="company-form-wide">Coverage or staffing needed<input name="Coverage" placeholder="For example, two posts across day and night shifts" maxLength={240} /></label>}
-        <label className="company-form-wide">{kind === 'contact' ? 'Message' : 'Site requirements'}
-          <textarea name="Details" rows={5} maxLength={3000} required />
-        </label>
-        <button type="submit" className="button">{label}</button>
-      </form>
+
+      <div className="contact-split">
+        <aside className="contact-aside" aria-label="Direct contact information">
+          <div className="contact-aside-card">
+            <p className="panel-eyebrow"><ShieldCheck size={15} aria-hidden="true" /> Direct Operations Desk</p>
+            <h2>{companyContact.legalName}</h2>
+            <p className="contact-motto">{companyContact.motto}</p>
+
+            <ul className="contact-details-list">
+              <li>
+                <Phone size={18} aria-hidden="true" />
+                <div>
+                  <span>24&times;7 Helpline &amp; Construction / Site Enquiries</span>
+                  <a href={companyContact.phoneHref}><strong>{companyContact.phone}</strong></a>
+                </div>
+              </li>
+              <li>
+                <MapPin size={18} aria-hidden="true" />
+                <div>
+                  <span>Corporate Headquarters</span>
+                  <strong>{companyContact.headquarters}</strong>
+                </div>
+              </li>
+              <li>
+                <Award size={18} aria-hidden="true" />
+                <div>
+                  <span>Regional Presence</span>
+                  <strong>{companyContact.regions.join(', ')}</strong>
+                </div>
+              </li>
+            </ul>
+
+            <div className="contact-aside-note">
+              <CheckCircle2 size={16} aria-hidden="true" />
+              <span>PSARA Licensed &middot; Maharashtra Shop Act 1948 &middot; ISO 9001 Standards</span>
+            </div>
+          </div>
+        </aside>
+
+        <div className="contact-form-card">
+          <p id="request-instructions" className="contact-instructions">
+            Complete the brief below to download a structured summary for our operations team, or call <strong>{companyContact.phone}</strong> directly for urgent deployment.
+          </p>
+          {submitted && (
+            <div className="contact-confirmation" role="status">
+              <CheckCircle2 size={18} aria-hidden="true" />
+              <span>Your {title.toLowerCase()} brief has been prepared and downloaded to your device.</span>
+            </div>
+          )}
+          <form className="company-form" onSubmit={downloadRequest} aria-describedby="request-instructions">
+            <label>Full name<input name="Name" autoComplete="name" required maxLength={120} /></label>
+            <label>Email<input name="Email" type="email" autoComplete="email" required maxLength={254} /></label>
+            <label>Company / Organization<input name="Company" autoComplete="organization" maxLength={120} /></label>
+            <label>Phone<input name="Phone" type="tel" autoComplete="tel" maxLength={40} /></label>
+            <label>Site location (City / State)<input name="Location" maxLength={160} required={quotation} /></label>
+            <label>Service<select key={selected?.path} name="Service" defaultValue={selected?.title ?? ''} required={quotation}>
+              <option value="">Select a service</option>
+              {serviceNames.map((name) => <option key={name}>{name}</option>)}
+              <option value="Banking Support & Cash-in-Transit">Banking Support &amp; Cash-in-Transit</option>
+              <option value="Fire Fighting & Safety">Fire Fighting &amp; Safety</option>
+              <option value="Transport & Logistics">Transport &amp; Logistics</option>
+            </select></label>
+            {quotation && (
+              <label className="company-form-wide">
+                Coverage or staffing needed
+                <input name="Coverage" placeholder="e.g., 3-shift QRT unit, 10 static guards, or housekeeping team" maxLength={240} />
+              </label>
+            )}
+            <label className="company-form-wide">
+              {kind === 'contact' ? 'Message' : 'Site requirements'}
+              <textarea name="Details" rows={5} maxLength={3000} required />
+            </label>
+            <button type="submit" className="button button-gold">{label}</button>
+          </form>
+        </div>
+      </div>
     </Page>
   );
 }

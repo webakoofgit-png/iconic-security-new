@@ -18,15 +18,6 @@ export function useHomeMotion(root) {
         .from('.hero-copy h1 > span > span', { yPercent: 110, duration: 0.85, stagger: 0.13 })
         .from('.hero-copy > :not(h1)', { y: 18, opacity: 0, duration: 0.5, stagger: 0.08 }, 0.35);
 
-      if (conditions.desktop) {
-        gsap.fromTo('.hero-image img', { scale: 1.16, yPercent: 0 }, {
-          scale: 1.03,
-          yPercent: 9,
-          ease: 'none',
-          scrollTrigger: { trigger: '.home-hero', start: 'top top', end: 'bottom top', scrub: 0.45 },
-        });
-      }
-
       for (const item of root.current.querySelectorAll('[data-reveal]')) {
         gsap.from(item, {
           y: conditions.desktop ? 42 : 22,
