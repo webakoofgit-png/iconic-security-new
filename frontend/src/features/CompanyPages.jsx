@@ -3,6 +3,7 @@ import { ArrowUpRight, Award, CheckCircle2, MapPin, Phone, Quote, ShieldCheck } 
 import { Link, useSearchParams } from 'react-router-dom';
 import { consultation, services } from '../app/navigation';
 import { Page } from './Pages';
+import { RecruitmentForm } from './careers/RecruitmentForm';
 import {
   additionalServices,
   companyContact,
@@ -210,13 +211,7 @@ function Careers() {
           <p>Trained fire fighters, cash-van crew, note-processing operators, CCTV technicians, and back-office/help-desk coordinators.</p>
         </article>
       </div>
-      <section className="company-note">
-        <h3>Recruitment standards &amp; enquiry</h3>
-        <p>
-          All candidates undergo multi-level background verification, HR screening, and post-wise training.
-          For recruitment enquiries, call our operations desk at <a href={companyContact.phoneHref}><strong>{companyContact.phone}</strong></a> or send your profile via Contact Us.
-        </p>
-      </section>
+      <RecruitmentForm />
     </Page>
   );
 }
