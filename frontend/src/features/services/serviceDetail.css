@@ -51,17 +51,42 @@
 .detail-offerings, .detail-capabilities, .detail-related, .detail-contact { padding-block: var(--detail-pad); }
 .detail-offering-list, .detail-capability-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 1.75rem 0 0; padding: 0; }
 .detail-offering-list li {
+  position: relative;
+  overflow: hidden;
   background: color-mix(in srgb, var(--detail-light) 70%, #ffffff 30%);
   border: 1px solid color-mix(in srgb, var(--detail-rule) 55%, transparent);
   border-top: 3px solid var(--gold);
   border-radius: .8rem;
   padding: clamp(1.15rem, 2.4vw, 1.7rem);
   box-shadow: 0 8px 22px rgba(7, 20, 33, 0.05);
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease, border-color .28s ease;
 }
+.detail-offering-list li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 100% 0%, rgba(201, 162, 77, 0.16), transparent 52%);
+  opacity: 0;
+  transition: opacity .28s ease;
+  pointer-events: none;
+}
+.detail-offering-list li:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(201, 162, 77, 0.6);
+}
+.detail-offering-list li:hover::after { opacity: 1; }
 .detail-digital .detail-offering-list li {
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(131, 186, 255, 0.25);
   border-top-color: var(--electric-blue);
+}
+.detail-digital .detail-offering-list li::after {
+  background: radial-gradient(circle at 100% 0%, rgba(54, 134, 223, 0.24), transparent 55%);
+}
+.detail-digital .detail-offering-list li:hover {
+  border-color: #6bb2ff;
+  box-shadow: 0 18px 38px rgba(4, 15, 28, 0.55);
 }
 .detail-capability-list li { border-top: 2px solid var(--detail-rule); padding-top: 1rem; }
 .detail-offering-list p, .detail-capability-list p { color: var(--detail-muted); font-size: .95rem; }
@@ -99,12 +124,23 @@
   border: 1px solid rgba(201, 162, 77, 0.26);
   font-size: .92rem;
   font-weight: 600;
+  transition: transform .22s ease, background-color .22s ease, border-color .22s ease;
 }
-.detail-pill-grid svg { color: var(--gold); flex: none; }
+.detail-pill-grid li:hover {
+  transform: translateY(-2px) translateX(3px);
+  background: rgba(201, 162, 77, 0.14);
+  border-color: var(--gold);
+}
+.detail-pill-grid svg { color: var(--gold); flex: none; transition: transform .22s ease; }
+.detail-pill-grid li:hover svg { transform: scale(1.18); }
 .detail-pill-grid-light li {
   background: #ffffff;
   border: 1px solid #cdd8ce;
   color: #142d26;
+}
+.detail-pill-grid-light li:hover {
+  background: #f4f9f5;
+  border-color: #2b5a44;
 }
 .detail-pill-grid-light svg { color: #2b5a44; }
 
@@ -165,6 +201,12 @@
   border-radius: .85rem;
   padding: clamp(1.35rem, 2.8vw, 2rem);
   box-shadow: var(--shadow-card);
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s ease, border-top-color .28s ease;
+}
+.detail-spec-box:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-elevated);
+  border-top-color: var(--gold);
 }
 .detail-box-label {
   display: inline-flex;
@@ -238,4 +280,297 @@
   .detail-security .detail-hero-media img { object-position: 66% center; }
   .detail-security .detail-hero-media::after { background: linear-gradient(0deg, #000d 8%, #0007 66%, transparent 95%); }
   .service-detail .detail-offering-list, .detail-capability-list, .detail-related ul, .detail-facility .detail-photos ul { grid-template-columns: 1fr; }
+}
+
+/* Premium Pest Control Page Redesign */
+.detail-pest {
+  --detail-light: #f4f7f2;
+  --detail-ink: #142f24;
+  --detail-muted: #425d51;
+  --detail-rule: #c8d6cb;
+}
+.pest-intro-band {
+  background: linear-gradient(180deg, #f8faf6 0%, #edf2eb 100%);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+  border-bottom: 1px solid var(--detail-rule);
+}
+.pest-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .95fr);
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.pest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #142f24;
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 162, 77, 0.5);
+  padding: .38rem .85rem;
+  border-radius: 99rem;
+  margin-bottom: 1rem;
+}
+.pest-badge svg { color: #a77e22; flex: none; }
+.pest-intro-copy h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  color: #112b20;
+  line-height: 1.02;
+}
+.pest-intro-copy > p:not(.pest-badge) {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  color: var(--detail-muted);
+  max-width: 52ch;
+}
+.pest-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1rem;
+  margin-top: 1.5rem;
+}
+.pest-highlights li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem .85rem;
+  border-radius: .6rem;
+  background: #ffffff;
+  border: 1px solid #d5e0d7;
+  font-size: .88rem;
+  font-weight: 600;
+  color: #142f24;
+  box-shadow: 0 4px 12px rgba(20, 47, 36, 0.04);
+  transition: transform .24s ease, background-color .24s ease, border-color .24s ease;
+}
+.pest-highlights li:hover {
+  transform: translateY(-3px);
+  background: #eff7f1;
+  border-color: #2b5a44;
+}
+.pest-highlights svg { color: #2b5a44; flex: none; }
+.pest-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+.pest-hero-actions .detail-jump { margin-top: 0; }
+.pest-intro-media {
+  position: relative;
+}
+.pest-intro-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: 0 22px 46px rgba(17, 43, 32, 0.16);
+}
+.pest-floating-card {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .9rem 1.1rem;
+  border-radius: .75rem;
+  background: rgba(17, 43, 32, 0.9);
+  color: #ffffff;
+  border: 1px solid rgba(201, 162, 77, 0.45);
+  backdrop-filter: blur(10px);
+}
+.pest-floating-card svg { color: var(--gold); flex: none; }
+.pest-floating-card strong { display: block; font-size: .92rem; }
+.pest-floating-card span { display: block; font-size: .8rem; color: #d5e4da; }
+
+/* Dark Emerald Process Cards */
+.pest-process-band {
+  background: linear-gradient(135deg, #17352a 0%, #0f241c 100%);
+  color: #ffffff;
+  padding-block: var(--detail-pad);
+}
+.pest-eyebrow {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .5rem;
+}
+.pest-eyebrow-dark { color: #2b5a44; }
+.pest-section-head h2 { margin-bottom: 0; }
+.pest-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.pest-step-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(201, 162, 77, 0.28);
+  border-top: 3px solid var(--gold);
+  border-radius: .9rem;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.pest-step-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--gold);
+  box-shadow: 0 18px 36px rgba(6, 19, 14, 0.35);
+}
+.pest-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.pest-step-num {
+  font-family: var(--heading-font);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.pest-step-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: .55rem;
+  background: rgba(201, 162, 77, 0.16);
+  color: var(--gold);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease;
+}
+.pest-step-card:hover .pest-step-icon {
+  transform: rotate(10deg) scale(1.15);
+  background: var(--gold);
+  color: #0f241c;
+}
+.pest-step-card h3 { color: #ffffff; margin-bottom: .45rem; }
+.pest-step-card p { color: #d5e4da; font-size: .94rem; }
+
+/* Balanced 3x2 Pest Treatments Grid: Diagonal Sheen + Lift */
+.detail-pest .pest-offering-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.detail-pest .pest-offering-grid li {
+  background: #ffffff;
+  border: 1px solid #d5e0d7;
+  border-top: 3px solid #2b5a44;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-top-color .3s ease;
+}
+.detail-pest .pest-offering-grid li::after {
+  background: linear-gradient(115deg, transparent 35%, rgba(43, 90, 68, 0.11) 50%, transparent 65%);
+  transform: translateX(-120%);
+  opacity: 1;
+  transition: transform .65s ease;
+}
+.detail-pest .pest-offering-grid li:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-elevated);
+  border-top-color: var(--gold);
+}
+.detail-pest .pest-offering-grid li:hover::after {
+  transform: translateX(120%);
+}
+
+/* Properties & AMC Band */
+.pest-sectors-band {
+  background: #e6ede5;
+  padding-block: var(--detail-pad);
+}
+.pest-sectors-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr);
+  gap: 2rem 3rem;
+  align-items: center;
+}
+.pest-sectors-card {
+  background: #17352a;
+  color: #ffffff;
+  border-radius: 1rem;
+  border-top: 3px solid var(--gold);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  box-shadow: var(--shadow-elevated);
+}
+.pest-sectors-card h2 { font-size: clamp(1.65rem, 2.8vw, 2.3rem); color: #ffffff; margin-bottom: .75rem; }
+.pest-sectors-card > p:not(.pest-eyebrow) { color: #d5e4da; margin-bottom: 1.35rem; }
+.pest-property-list {
+  display: grid;
+  gap: .65rem;
+}
+.pest-property-list li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .94rem;
+  color: #f4f7f2;
+  padding: .55rem .75rem;
+  border-radius: .5rem;
+  background: rgba(255, 255, 255, 0.06);
+  transition: transform .22s ease, background-color .22s ease;
+}
+.pest-property-list li:hover {
+  transform: translateX(5px);
+  background: rgba(201, 162, 77, 0.16);
+}
+.pest-property-list svg { color: var(--gold); flex: none; }
+.pest-sectors-visual img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Pest 3-Photo Field Gallery & Contact */
+.detail-pest .detail-photos {
+  padding-top: var(--detail-pad);
+}
+.detail-pest .detail-photos ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.detail-pest .detail-photos li {
+  max-width: none;
+  background: #ffffff;
+  border: 1px solid #d5e0d7;
+  box-shadow: var(--shadow-card);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.detail-pest .detail-photos li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+.detail-pest .detail-photos img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.detail-pest .detail-photos li:hover img {
+  transform: scale(1.06);
+}
+.detail-pest .detail-contact {
+  background: linear-gradient(135deg, #17352a 0%, #0f241c 100%);
+}
+
+@media (max-width: 58rem) {
+  .pest-intro-grid, .pest-step-grid, .pest-sectors-grid, .detail-pest .pest-offering-grid, .detail-pest .detail-photos ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 35rem) {
+  .pest-highlights { grid-template-columns: 1fr; }
 }

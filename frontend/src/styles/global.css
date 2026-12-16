@@ -234,3 +234,90 @@ ul { list-style: none; margin: 0; padding: 0; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
   .footer-brand { grid-column: 1 / -1; }
 }
+
+/* Floating Social Dock */
+.floating-socials {
+  position: fixed;
+  right: 1rem;
+  bottom: 2rem;
+  z-index: 18;
+}
+.floating-socials ul {
+  display: grid;
+  gap: .65rem;
+}
+.floating-socials a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: rgba(11, 31, 53, 0.92);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(6, 19, 34, 0.24);
+  backdrop-filter: blur(8px);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1), background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.floating-socials svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.floating-socials a:hover,
+.floating-socials a:focus-visible {
+  transform: scale(1.25) translateX(-3px);
+  background: var(--social-color);
+  border-color: #ffffff;
+  box-shadow: 0 12px 26px rgba(6, 19, 34, 0.34);
+}
+.floating-socials a:hover svg,
+.floating-socials a:focus-visible svg {
+  transform: scale(1.06);
+}
+.floating-social-tooltip {
+  position: absolute;
+  right: calc(100% + .65rem);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: .28rem .65rem;
+  border-radius: .35rem;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: .76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(6, 19, 34, 0.22);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.floating-socials a:hover .floating-social-tooltip,
+.floating-socials a:focus-visible .floating-social-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 42rem) {
+  .floating-socials {
+    right: .6rem;
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+  .floating-socials a {
+    width: 2.55rem;
+    height: 2.55rem;
+  }
+  .floating-socials svg {
+    width: 1.18rem;
+    height: 1.18rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-socials a, .floating-socials svg, .floating-social-tooltip { transition: none; }
+}
+@media print {
+  .floating-socials { display: none !important; }
+}

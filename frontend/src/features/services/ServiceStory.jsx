@@ -18,11 +18,37 @@ const stories = {
   ],
 };
 
-export function ServiceStory({ theme, image, video: videoSrc, title }) {
+export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scroll', title }) {
   const section = useRef(null);
   const stage = useRef(null);
+  const hoverVideo = useRef(null);
   const [comparison, setComparison] = useState(50);
+  const [hoverPlaying, setHoverPlaying] = useState(false);
+
   useLayoutEffect(() => {
+    if (videoSrc && videoMode === 'hover') {
+      const ctx = gsap.context(() => {
+        const video = hoverVideo.current;
+        if (!video) return;
+        gsap.fromTo(
+          video,
+          { scale: 1.08, yPercent: 0, opacity: 1 },
+          {
+            scale: 1.18,
+            yPercent: 12,
+            opacity: 0.45,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section.current,
+              start: 'top 120px',
+              end: 'bottom top',
+              scrub: 0.35,
+            },
+          }
+        );
+      }, section);
+      return () => ctx.revert();
+    }
     const media = gsap.matchMedia();
     if (videoSrc) {
       media.add({ active: 'all', reducedMotion: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
@@ -94,7 +120,54 @@ export function ServiceStory({ theme, image, video: videoSrc, title }) {
     }, section);
 
     return () => media.revert();
-  }, [theme, videoSrc]);
+  }, [theme, videoSrc, videoMode]);
+
+  function startHoverVideo() {
+    const video = hoverVideo.current;
+    if (!video) return;
+    video.play().then(() => setHoverPlaying(true)).catch(() => {});
+  }
+
+  function stopHoverVideo() {
+    const video = hoverVideo.current;
+    if (!video) return;
+    video.pause();
+    setHoverPlaying(false);
+  }
+
+  function toggleHoverVideo() {
+    const video = hoverVideo.current;
+    if (!video) return;
+    if (video.paused) startHoverVideo();
+    else stopHoverVideo();
+  }
+
+  if (videoSrc && videoMode === 'hover') {
+    return (
+      <section
+        ref={section}
+        id={theme + '-walkthrough'}
+        className={hoverPlaying ? 'service-story story-video-hover is-playing' : 'service-story story-video-hover'}
+        aria-label={title + ' video'}
+        onMouseEnter={startHoverVideo}
+        onMouseLeave={stopHoverVideo}
+        onClick={toggleHoverVideo}
+      >
+        <video
+          ref={hoverVideo}
+          src={videoSrc}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label={title + ' preview video'}
+        />
+        <span className="story-hover-cue" aria-hidden="true">
+          {hoverPlaying ? 'Playing' : 'Hover to play video'}
+        </span>
+      </section>
+    );
+  }
 
   if (videoSrc) {
     return (

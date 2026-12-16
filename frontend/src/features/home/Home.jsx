@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { consultation } from '../../app/navigation';
+import { IndiaPresenceMap } from '../../components/IndiaPresenceMap';
 import {
   bankingSupport,
   companyContact,
@@ -297,6 +298,20 @@ export function Home() {
             </div>
             <Link className="home-link" to="/about">Read founder’s message &amp; profile <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
+        </div>
+      </section>
+
+      <section className="shell home-core" aria-labelledby="footprint-title">
+        <div className="home-section-heading" data-reveal>
+          <div>
+            <p className="eyebrow">Where We Operate</p>
+            <h2 id="footprint-title">Our footprint across India</h2>
+            <p>Headquartered in Pune, Maharashtra with active operations across Goa, Uttar Pradesh, Bihar, and Delhi &amp; NCR.</p>
+          </div>
+          <Link className="home-link" to="/clientele">View clientele &amp; sectors <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        </div>
+        <div data-reveal>
+          <IndiaPresenceMap />
         </div>
       </section>
 

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
+import { FloatingSocials } from '../components/FloatingSocials';
 import { Page, ServicesOverview } from '../features/Pages';
 import { ServiceDetail } from '../features/services/ServiceDetail';
 import { Home } from '../features/home/Home';
@@ -34,6 +35,7 @@ export function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <FloatingSocials />
     </>
   );
 }

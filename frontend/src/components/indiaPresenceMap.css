@@ -1,0 +1,226 @@
+.india-presence {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .95fr);
+  gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.india-map-stage {
+  background: #fbf8f1;
+  border: 1px solid #ded8c8;
+  border-radius: 1rem;
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  box-shadow: var(--shadow-card);
+}
+
+.india-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem 1.25rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: .75rem;
+}
+.india-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.legend-swatch {
+  display: inline-block;
+  width: .85rem;
+  height: .85rem;
+  border-radius: .2rem;
+  border: 1px solid rgba(11, 31, 53, 0.25);
+}
+.legend-served { background: #f2b418; }
+.legend-hq { background: #0b1f35; border-radius: 50%; }
+.legend-other { background: #e3e0d7; }
+
+.india-map-canvas {
+  position: relative;
+}
+
+.india-map-svg {
+  display: block;
+  width: 100%;
+  max-height: 31rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.india-state {
+  stroke: #9e9b91;
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  transition: fill .2s ease, stroke .2s ease, filter .2s ease;
+}
+.india-state.is-other {
+  fill: #e3e0d7;
+}
+.india-state.is-other:hover {
+  fill: #d4d0c5;
+  stroke: #66635b;
+}
+.india-state.is-served {
+  fill: #f2b418;
+  stroke: #8a6308;
+  stroke-width: 1.05;
+  cursor: pointer;
+}
+.india-state.is-served:hover,
+.india-state.is-served:focus-visible {
+  fill: #ffca3a;
+  stroke: #0b1f35;
+  stroke-width: 1.5;
+  outline: none;
+}
+.india-state.is-served.is-active {
+  fill: #e09e08;
+  stroke: #0b1f35;
+  stroke-width: 1.75;
+  filter: drop-shadow(0 2px 6px rgba(11, 31, 53, 0.24));
+}
+
+.india-pins-layer,
+.india-pin {
+  pointer-events: none;
+}
+.india-hover-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+  z-index: 5;
+  display: grid;
+  gap: .15rem;
+  padding: .42rem .75rem;
+  border-radius: .45rem;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: .82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(6, 19, 34, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.india-hover-tooltip.is-served {
+  border-color: var(--gold);
+}
+.india-hover-tooltip span {
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.india-pin-dot {
+  fill: #0b1f35;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+}
+.india-pin-dot.is-hq {
+  fill: #0b1f35;
+}
+.india-pin-pulse {
+  fill: rgba(11, 31, 53, 0.22);
+  stroke: #0b1f35;
+  stroke-width: 1;
+}
+.india-delhi-ring {
+  fill: rgba(242, 180, 24, 0.35);
+  stroke: #0b1f35;
+  stroke-width: 1.25;
+}
+
+.india-presence-panel {
+  display: grid;
+  gap: 1.25rem;
+}
+.india-state-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.india-state-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .95rem;
+  border-radius: 99rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-white);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+.india-state-pill svg { color: #d6980d; flex: none; }
+.india-state-pill:hover { border-color: var(--gold); transform: translateY(-1px); }
+.india-state-pill.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+.india-state-pill.is-active svg { color: var(--gold); }
+
+.india-active-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid #f2b418;
+  border-radius: .9rem;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  box-shadow: var(--shadow-card);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.india-active-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+.india-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--royal-navy);
+  background: var(--gold-soft);
+  border: 1px solid rgba(201, 162, 77, 0.45);
+  padding: .28rem .7rem;
+  border-radius: 99rem;
+  margin-bottom: .75rem;
+}
+.india-active-card h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  color: var(--navy);
+  margin-bottom: .55rem;
+}
+.india-active-card > p:not(.india-active-badge) {
+  color: var(--muted-ink);
+  font-size: .96rem;
+}
+.india-active-footer {
+  margin-top: 1.1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.india-active-footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.india-active-footer svg { color: var(--gold); flex: none; }
+
+.india-pan-india-note {
+  font-size: .9rem;
+  color: var(--muted-ink);
+}
+
+@media (max-width: 56rem) {
+  .india-presence { grid-template-columns: 1fr; }
+}

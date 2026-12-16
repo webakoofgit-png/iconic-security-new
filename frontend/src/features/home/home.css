@@ -139,6 +139,13 @@
 .metric-card {
   padding: .65rem 1.15rem;
   border-left: 2px solid var(--gold);
+  border-radius: 0 .5rem .5rem 0;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), background-color .28s ease, border-left-width .2s ease;
+}
+.metric-card:hover {
+  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.05);
+  border-left-width: 4px;
 }
 .metric-card strong {
   display: block;
@@ -146,6 +153,11 @@
   font-size: clamp(1.75rem, 2.8vw, 2.4rem);
   line-height: 1.05;
   color: var(--gold);
+  transition: transform .28s ease;
+}
+.metric-card:hover strong {
+  transform: scale(1.06);
+  transform-origin: left center;
 }
 .metric-card span {
   display: block;
@@ -186,8 +198,18 @@
 .service-chapter { background: var(--chapter-background); color: var(--chapter-text); }
 
 .home-service-grid .chapter-image { height: clamp(11.5rem, 16vw, 15.5rem); position: relative; overflow: hidden; }
+.home-service-grid .chapter-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.24) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .65s ease;
+  pointer-events: none;
+}
+.home-service-grid .service-chapter:hover .chapter-image::after { transform: translateX(120%); }
 .chapter-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.home-service-grid .service-chapter:hover .chapter-image img { transform: scale(1.06); }
+.home-service-grid .service-chapter:hover .chapter-image img { transform: scale(1.08); }
 .chapter-tag {
   position: absolute;
   left: .85rem;
@@ -272,6 +294,12 @@
   border-radius: .5rem;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform .22s ease, background-color .22s ease, border-color .22s ease;
+}
+.division-points li:hover {
+  transform: translateX(5px);
+  background: rgba(201, 162, 77, 0.12);
+  border-color: rgba(201, 162, 77, 0.45);
 }
 .division-points svg { color: var(--gold); flex: none; margin-top: .15rem; }
 
@@ -314,36 +342,89 @@
 }
 .home-credential-pills svg { color: var(--gold); flex: none; }
 
-/* Differentiators */
+/* Differentiators: Top Gold Bar Sweep + Icon Pop Lift */
 .home-differentiators {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
 }
 .diff-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: start;
-  gap: .85rem;
+  gap: .95rem;
   background: var(--surface-white);
   border: 1px solid var(--border-subtle);
   border-radius: .85rem;
-  padding: 1.35rem;
+  padding: 1.45rem;
   box-shadow: var(--shadow-card);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease;
 }
-.diff-card svg { color: var(--gold); flex: none; margin-top: .15rem; }
-.diff-card h3 { font-size: 1.1rem; margin-bottom: .35rem; color: var(--navy); }
+.diff-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--royal-navy));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.diff-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 162, 77, 0.55);
+  box-shadow: var(--shadow-elevated);
+}
+.diff-card:hover::before { transform: scaleX(1); }
+.diff-card svg {
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: .35rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  flex: none;
+  margin-top: .05rem;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease;
+}
+.diff-card:hover svg {
+  transform: scale(1.14) rotate(-8deg);
+  background: var(--navy);
+  color: var(--gold);
+}
+.diff-card h3 { font-size: 1.1rem; margin-bottom: .35rem; color: var(--navy); transition: color .25s ease; }
+.diff-card:hover h3 { color: var(--royal-navy); }
 .diff-card p { font-size: .92rem; color: var(--muted-ink); }
 
-/* Principles */
+/* Principles: Corner Glow + Icon Rotate Flip */
 .home-principles ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; margin-top: 2rem; }
 .home-principles li {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-white);
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--gold);
   border-radius: .85rem;
   padding: 1.4rem;
   box-shadow: var(--shadow-card);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease, border-color .3s ease;
 }
+.home-principles li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 90% 10%, rgba(201, 162, 77, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+.home-principles li:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(201, 162, 77, 0.6);
+}
+.home-principles li:hover::after { opacity: 1; }
 .principle-icon {
   display: inline-grid;
   place-items: center;
@@ -353,11 +434,17 @@
   background: var(--navy);
   color: var(--gold);
   margin-bottom: .85rem;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease;
+}
+.home-principles li:hover .principle-icon {
+  transform: rotateY(180deg) scale(1.1);
+  background: var(--gold);
+  color: var(--navy);
 }
 .home-principles h3 { font: 600 1.2rem var(--heading-font); margin-bottom: .4rem; color: var(--navy); }
 .home-principles p { color: var(--muted-ink); font-size: .93rem; }
 
-/* Industries */
+/* Industries: Tactile Pill Bounce */
 .home-industries { display: flex; flex-wrap: wrap; gap: .7rem; }
 .home-industries li {
   padding: .6rem 1.05rem;
@@ -368,6 +455,13 @@
   font-size: .93rem;
   color: var(--navy);
   box-shadow: 0 3px 10px rgba(7, 20, 33, 0.04);
+  transition: transform .22s ease, background-color .22s ease, border-color .22s ease, color .22s ease;
+}
+.home-industries li:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold);
 }
 
 /* Proof / Resources */
