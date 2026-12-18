@@ -49,6 +49,7 @@
   max-height: 31rem;
   height: auto;
   margin-inline: auto;
+  overflow: visible;
 }
 
 .india-state {
@@ -80,8 +81,47 @@
 .india-state.is-served.is-active {
   fill: #e09e08;
   stroke: #0b1f35;
-  stroke-width: 1.75;
-  filter: drop-shadow(0 2px 6px rgba(11, 31, 53, 0.24));
+  stroke-width: 1.5;
+}
+.india-state.is-lifted-base {
+  fill: #d8c89e;
+  stroke: rgba(11, 31, 53, 0.25);
+}
+
+.india-elevated-layer {
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: indiaStatePop .22s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.india-elevated-layer.is-compact-state {
+  animation: indiaCompactPop .22s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes indiaStatePop {
+  from {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 2px 4px rgba(11, 31, 53, 0.16));
+  }
+  to {
+    transform: translateY(-14px) scale(1.14);
+    filter: drop-shadow(0 18px 22px rgba(11, 31, 53, 0.42));
+  }
+}
+@keyframes indiaCompactPop {
+  from {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 2px 4px rgba(11, 31, 53, 0.2));
+  }
+  to {
+    transform: translateY(-12px) scale(1.7);
+    filter: drop-shadow(0 14px 18px rgba(11, 31, 53, 0.46));
+  }
+}
+.india-state-elevated {
+  fill: #ffd038;
+  stroke: #0b1f35;
+  stroke-width: 1.85;
+  stroke-linejoin: round;
 }
 
 .india-pins-layer,

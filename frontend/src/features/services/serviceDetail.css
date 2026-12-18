@@ -574,3 +574,305 @@
 @media (max-width: 35rem) {
   .pest-highlights { grid-template-columns: 1fr; }
 }
+
+/* Premium Digital Security Command-Center Redesign */
+.detail-digital {
+  --detail-light: #09131f;
+  --detail-ink: #f4f8fc;
+  --detail-muted: #b6c8db;
+  --detail-rule: #253d56;
+}
+.digital-hero-band {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(54, 134, 223, 0.2), transparent 48%),
+    linear-gradient(135deg, #07101a 0%, #0d1d30 100%);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+  border-bottom: 1px solid rgba(107, 178, 255, 0.2);
+}
+.digital-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.digital-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #9ed0ff;
+  background: rgba(54, 134, 223, 0.16);
+  border: 1px solid rgba(107, 178, 255, 0.4);
+  padding: .38rem .85rem;
+  border-radius: 99rem;
+  margin-bottom: 1rem;
+}
+.digital-badge svg { color: #6bb2ff; flex: none; }
+.digital-hero-copy h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  color: #ffffff;
+  line-height: 1.02;
+}
+.digital-hero-copy > p:not(.digital-badge) {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  color: #c5d5e6;
+  max-width: 50ch;
+}
+.digital-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1rem;
+  margin-top: 1.5rem;
+}
+.digital-highlights li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .68rem .9rem;
+  border-radius: .6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(107, 178, 255, 0.24);
+  font-size: .88rem;
+  font-weight: 600;
+  color: #eaf2fa;
+  transition: transform .24s ease, background-color .24s ease, border-color .24s ease;
+}
+.digital-highlights li:hover {
+  transform: translateY(-3px);
+  background: rgba(54, 134, 223, 0.16);
+  border-color: #6bb2ff;
+}
+.digital-highlights svg { color: #6bb2ff; flex: none; }
+.digital-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  margin-top: 1.75rem;
+}
+.digital-hero-actions .detail-jump { margin-top: 0; color: #b9d9ff; }
+.digital-hero-copy .detail-back,
+.pest-intro-copy .detail-back {
+  display: flex;
+  width: fit-content;
+}
+.digital-hero-media {
+  position: relative;
+}
+.digital-hero-media img,
+.digital-hero-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid rgba(107, 178, 255, 0.35);
+  box-shadow: 0 24px 54px rgba(2, 8, 16, 0.65);
+}
+.digital-floating-card {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .85rem 1.1rem;
+  border-radius: .75rem;
+  background: rgba(7, 16, 26, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(107, 178, 255, 0.42);
+  backdrop-filter: blur(10px);
+}
+.digital-floating-card svg { color: #6bb2ff; flex: none; }
+.digital-floating-card strong { display: block; font-size: .92rem; }
+.digital-floating-card span { display: block; font-size: .8rem; color: #bfd2e6; }
+
+/* 3-Step Cyber Deployment Cards */
+.digital-process-band {
+  background: #0d1a29;
+  padding-block: var(--detail-pad);
+  border-bottom: 1px solid rgba(107, 178, 255, 0.14);
+}
+.digital-eyebrow {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #6bb2ff;
+  margin-bottom: .5rem;
+}
+.digital-section-head h2 { margin-bottom: 0; color: #ffffff; }
+.digital-step-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding: 0;
+  list-style: none;
+}
+.digital-step-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(107, 178, 255, 0.24);
+  border-top: 3px solid #3686df;
+  border-radius: .9rem;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.digital-step-card:hover {
+  transform: translateY(-6px);
+  background: rgba(54, 134, 223, 0.1);
+  border-color: #6bb2ff;
+  box-shadow: 0 20px 42px rgba(2, 8, 16, 0.55);
+}
+.digital-step-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.digital-step-num {
+  font-family: var(--heading-font);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #6bb2ff;
+}
+.digital-step-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .55rem;
+  background: rgba(54, 134, 223, 0.2);
+  color: #8cc5ff;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), background-color .3s ease, color .3s ease;
+}
+.digital-step-card:hover .digital-step-icon {
+  transform: scale(1.14) rotate(-8deg);
+  background: #3686df;
+  color: #ffffff;
+}
+.digital-step-card h3 { color: #ffffff; margin-bottom: .45rem; }
+.digital-step-card p { color: #bfd1e3; font-size: .94rem; }
+
+/* Balanced 3x2 Digital Offering Cards */
+.detail-digital .digital-offering-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.detail-digital .digital-offering-grid li {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(107, 178, 255, 0.22);
+  border-top: 3px solid #3686df;
+}
+.detail-digital .digital-offering-grid li::after {
+  background: linear-gradient(115deg, transparent 35%, rgba(107, 178, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  opacity: 1;
+  transition: transform .65s ease;
+}
+.detail-digital .digital-offering-grid li:hover {
+  border-top-color: var(--gold);
+}
+.detail-digital .digital-offering-grid li:hover::after {
+  transform: translateX(120%);
+}
+
+/* Connected Security Ecosystem Split */
+.digital-ecosystem-band {
+  background: #0d1a29;
+  padding-block: var(--detail-pad);
+  border-top: 1px solid rgba(107, 178, 255, 0.14);
+  border-bottom: 1px solid rgba(107, 178, 255, 0.14);
+}
+.digital-ecosystem-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .96fr);
+  gap: 2rem 3rem;
+  align-items: center;
+}
+.digital-ecosystem-card {
+  background: rgba(7, 16, 26, 0.85);
+  border: 1px solid rgba(107, 178, 255, 0.26);
+  border-top: 3px solid var(--gold);
+  border-radius: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  box-shadow: 0 22px 48px rgba(2, 8, 16, 0.55);
+}
+.digital-ecosystem-card h2 { font-size: clamp(1.65rem, 2.8vw, 2.25rem); color: #ffffff; margin-bottom: .75rem; }
+.digital-ecosystem-card > p:not(.digital-eyebrow) { color: #c1d3e5; margin-bottom: 1.35rem; }
+.digital-ecosystem-list {
+  display: grid;
+  gap: .65rem;
+}
+.digital-ecosystem-list li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .94rem;
+  color: #edf4fb;
+  padding: .55rem .8rem;
+  border-radius: .5rem;
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform .22s ease, background-color .22s ease;
+}
+.digital-ecosystem-list li:hover {
+  transform: translateX(5px);
+  background: rgba(54, 134, 223, 0.16);
+}
+.digital-ecosystem-list svg { color: var(--gold); flex: none; }
+.digital-ecosystem-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 1px solid rgba(107, 178, 255, 0.3);
+  box-shadow: 0 22px 48px rgba(2, 8, 16, 0.6);
+}
+
+/* Digital 3-Photo Gallery */
+.detail-digital .detail-photos {
+  padding-top: var(--detail-pad);
+}
+.detail-digital .detail-photos ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.detail-digital .detail-photos li {
+  max-width: none;
+  background: #0d1a29;
+  border: 1px solid rgba(107, 178, 255, 0.28);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.detail-digital .detail-photos li:hover {
+  transform: translateY(-5px);
+  border-color: #6bb2ff;
+  box-shadow: 0 18px 36px rgba(2, 8, 16, 0.55);
+}
+.detail-digital .detail-photos img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform .45s ease;
+}
+.detail-digital .detail-photos li:hover img {
+  transform: scale(1.06);
+}
+.detail-digital .detail-contact {
+  background: linear-gradient(135deg, #0b1f35 0%, #163b5c 100%);
+  border-top: 1px solid rgba(107, 178, 255, 0.25);
+}
+
+@media (max-width: 58rem) {
+  .digital-hero-grid, .digital-step-grid, .digital-ecosystem-grid, .detail-digital .digital-offering-grid, .detail-digital .detail-photos ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 35rem) {
+  .digital-highlights { grid-template-columns: 1fr; }
+}

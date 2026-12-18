@@ -11,11 +11,14 @@ import {
   Landmark,
   Leaf,
   Phone,
+  Radio,
+  ScanEye,
   SearchCheck,
   Shield,
   ShieldCheck,
   SprayCan,
   Truck,
+  Wifi,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { consultation, services } from '../../app/navigation';
@@ -45,7 +48,7 @@ function Entries({ items, ordered = false, className }) {
 }
 
 export function ServiceDetail({ service }) {
-  const { theme, image, video, videoMode, photos, eventPhotos, introduction, focus, offerings, capabilities } = serviceDetails[service.path];
+  const { theme, image, video, heroVideo, videoMode, photos, eventPhotos, introduction, focus, offerings, capabilities } = serviceDetails[service.path];
   const slug = service.path.slice(service.path.lastIndexOf('/') + 1);
   const enquiry = consultation.path + '?' + new URLSearchParams({ service: slug });
   const extra = serviceCopy[service.path];
@@ -111,6 +114,57 @@ export function ServiceDetail({ service }) {
             </div>
           </div>
         </section>
+      ) : theme === 'digital' ? (
+        <section className="digital-hero-band" aria-labelledby="digital-page-title">
+          <div className="shell digital-hero-grid">
+            <div className="digital-hero-copy">
+              <Link className="detail-back" to="/services">All services</Link>
+              <p className="digital-badge">
+                <Cctv size={15} aria-hidden="true" /> 24&times;7 Electronic Surveillance &amp; Control
+              </p>
+              <h1 id="digital-page-title">{service.title}</h1>
+              <p>{introduction}</p>
+              <ul className="digital-highlights">
+                <li><Cctv size={17} aria-hidden="true" /><span>HD &amp; IP Camera Networks</span></li>
+                <li><Wifi size={17} aria-hidden="true" /><span>Wireless Construction CCTV</span></li>
+                <li><Radio size={17} aria-hidden="true" /><span>Alarm &amp; Patrol Dispatch</span></li>
+                <li><ScanEye size={17} aria-hidden="true" /><span>Central Control Room</span></li>
+              </ul>
+              <div className="digital-hero-actions">
+                <Link className="button button-gold" to={enquiry}>
+                  {consultation.title} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+                <a className="button button-glass" href={companyContact.phoneHref}>
+                  <Phone size={16} aria-hidden="true" /> Call {companyContact.phone}
+                </a>
+                <a className="detail-jump" href="#offerings">Explore systems <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <div className="digital-hero-media">
+              {heroVideo ? (
+                <video
+                  src={heroVideo}
+                  poster={image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Digital security surveillance video"
+                />
+              ) : (
+                <img src={image} alt="24x7 electronic security command center video wall" width="1376" height="768" fetchPriority="high" />
+              )}
+              <div className="digital-floating-card">
+                <ScanEye size={20} aria-hidden="true" />
+                <div>
+                  <strong>Live Command-Room Oversight</strong>
+                  <span>Integrated with static guards, QRTs &amp; mobile patrols</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       ) : (
         <div className="detail-hero">
           <div className="detail-hero-media"><img src={image} alt="" width="765" height="509" fetchPriority="high" /></div>
@@ -119,7 +173,6 @@ export function ServiceDetail({ service }) {
               <Link className="detail-back" to="/services">All services</Link>
               <h1>{theme === 'facility' ? 'Facility Management' : service.title}</h1>
               <p>{introduction}</p>
-              {theme === 'digital' && <p className="detail-camera-label"><Cctv size={19} aria-hidden="true" /> CCTV, IP &amp; Control-Room Surveillance</p>}
               <div className="detail-hero-actions">
                 {theme === 'facility' && <Link className="button button-gold" to={enquiry}>{consultation.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>}
                 <a className="detail-jump" href="#offerings">View offerings <ArrowDown size={16} aria-hidden="true" /></a>
@@ -128,8 +181,6 @@ export function ServiceDetail({ service }) {
           </div>
         </div>
       )}
-
-      {theme === 'digital' && <ServiceStory key={theme} theme={theme} image={image} />}
 
       {theme === 'pest' ? (
         <>
@@ -192,11 +243,72 @@ export function ServiceDetail({ service }) {
             </div>
           </section>
         </>
+      ) : theme === 'digital' ? (
+        <>
+          <section className="digital-process-band" aria-labelledby="detail-capabilities-title">
+            <div className="shell">
+              <div className="digital-section-head">
+                <p className="digital-eyebrow">3-Phase Surveillance Deployment</p>
+                <h2 id="detail-capabilities-title">How we plan and monitor your site</h2>
+              </div>
+              <ol className="digital-step-grid">
+                {capabilities.map(([title, description], index) => {
+                  const StepIcon = [ScanEye, Cctv, Radio][index] || Cctv;
+                  return (
+                    <li key={title} className="digital-step-card">
+                      <div className="digital-step-top">
+                        <span className="digital-step-num">0{index + 1}</span>
+                        <span className="digital-step-icon"><StepIcon size={20} aria-hidden="true" /></span>
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+
+          <section className="detail-offerings shell" id="offerings" aria-labelledby="detail-offerings-title">
+            <div className="digital-section-head">
+              <p className="digital-eyebrow">Integrated Electronic Systems</p>
+              <h2 id="detail-offerings-title">{focus}</h2>
+            </div>
+            <Entries items={offerings} className="detail-offering-list digital-offering-grid" />
+          </section>
+
+          <section className="digital-ecosystem-band" aria-labelledby="digital-ecosystem-title">
+            <div className="shell digital-ecosystem-grid">
+              <div className="digital-ecosystem-card">
+                <p className="digital-eyebrow">Connected Ground Response</p>
+                <h2 id="digital-ecosystem-title">Surveillance linked with live manpower</h2>
+                <p>
+                  Cameras deliver far stronger protection when backed by trained teams on the ground. Our control room connects video alerts directly to field units.
+                </p>
+                <ul className="digital-ecosystem-list">
+                  {[
+                    'Static Guards & Gatehouse Verification',
+                    'Quick Reaction Teams (2-Minute Campus SLA)',
+                    'Two-Way Radio Mobile Patrol Dispatch',
+                    'Wireless Night Security for Construction Sites',
+                    'Centralized Multi-Facility Parking Monitoring',
+                    'GPRS & Live Camera Escort on Cash-in-Transit Vans',
+                  ].map((item) => (
+                    <li key={item}><CheckCircle2 size={16} aria-hidden="true" /><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <div className="digital-ecosystem-visual">
+                <img src="/images/digital/digital-perimeter.jpg" alt="Wireless bullet and PTZ dome CCTV cameras guarding an industrial perimeter" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </section>
+        </>
       ) : (
         <>{offeringsSection}{capabilitiesSection}</>
       )}
 
-      {extra && theme !== 'pest' && (
+      {extra && theme !== 'pest' && theme !== 'digital' && (
         <section className="detail-offerings shell" aria-labelledby="service-coverage-title">
           <h2 id="service-coverage-title">{extra.heading}</h2>
           <Entries items={extra.entries} className="detail-offering-list" />

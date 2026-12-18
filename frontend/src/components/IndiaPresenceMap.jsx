@@ -53,12 +53,16 @@ const servedStates = [
 ];
 
 const servedById = Object.fromEntries(servedStates.map((state) => [state.id, state]));
+const locationById = Object.fromEntries(indiaMap.locations.map((loc) => [loc.id, loc]));
 
 export function IndiaPresenceMap({ compact = false }) {
   const stageRef = useRef(null);
   const [activeId, setActiveId] = useState('mh');
+  const [hoveredServedId, setHoveredServedId] = useState(null);
   const [hoverInfo, setHoverInfo] = useState(null);
   const activeState = servedById[activeId] || servedStates[0];
+  const elevatedState = hoveredServedId ? servedById[hoveredServedId] : null;
+  const elevatedLocation = hoveredServedId ? locationById[hoveredServedId] : null;
 
   function updateHoverPosition(event, location, served) {
     if (!stageRef.current) return;
@@ -84,7 +88,10 @@ export function IndiaPresenceMap({ compact = false }) {
         <div
           ref={stageRef}
           className="india-map-canvas"
-          onMouseLeave={() => setHoverInfo(null)}
+          onMouseLeave={() => {
+            setHoverInfo(null);
+            setHoveredServedId(null);
+          }}
         >
           <svg
             className="india-map-svg"
@@ -96,6 +103,7 @@ export function IndiaPresenceMap({ compact = false }) {
               {indiaMap.locations.map((location) => {
                 const served = servedById[location.id];
                 const isActive = activeId === location.id;
+                const isLifted = hoveredServedId === location.id;
                 return (
                   <path
                     key={location.id}
@@ -104,6 +112,7 @@ export function IndiaPresenceMap({ compact = false }) {
                       'india-state',
                       served ? 'is-served' : 'is-other',
                       isActive ? 'is-active' : '',
+                      isLifted ? 'is-lifted-base' : '',
                     ]
                       .filter(Boolean)
                       .join(' ')}
@@ -112,11 +121,24 @@ export function IndiaPresenceMap({ compact = false }) {
                     aria-label={served ? `${served.name} — click for coverage details` : location.name}
                     aria-pressed={served ? isActive : undefined}
                     onMouseEnter={(event) => {
-                      if (served) setActiveId(location.id);
+                      if (served) {
+                        setActiveId(location.id);
+                        setHoveredServedId(location.id);
+                      } else {
+                        setHoveredServedId(null);
+                      }
                       updateHoverPosition(event, location, served);
                     }}
                     onMouseMove={(event) => updateHoverPosition(event, location, served)}
-                    onFocus={served ? () => setActiveId(location.id) : undefined}
+                    onFocus={
+                      served
+                        ? () => {
+                            setActiveId(location.id);
+                            setHoveredServedId(location.id);
+                          }
+                        : undefined
+                    }
+                    onBlur={served ? () => setHoveredServedId(null) : undefined}
                     onClick={served ? () => setActiveId(location.id) : undefined}
                     onKeyDown={
                       served
@@ -135,6 +157,7 @@ export function IndiaPresenceMap({ compact = false }) {
 
             <g className="india-pins-layer" aria-hidden="true">
               {servedStates.map((state) => {
+                if (hoveredServedId === state.id) return null;
                 const isHq = state.id === 'mh';
                 const isActive = activeId === state.id;
                 return (
@@ -154,6 +177,33 @@ export function IndiaPresenceMap({ compact = false }) {
                 );
               })}
             </g>
+
+            {elevatedState && elevatedLocation && (
+              <g
+                className={
+                  elevatedState.id === 'dl' || elevatedState.id === 'ga'
+                    ? 'india-elevated-layer is-compact-state'
+                    : 'india-elevated-layer'
+                }
+                aria-hidden="true"
+              >
+                <path d={elevatedLocation.path} className="india-state-elevated" />
+                <g className="india-pin-elevated">
+                  {elevatedState.id === 'mh' && (
+                    <circle cx={elevatedState.pin.x} cy={elevatedState.pin.y} r="11" className="india-pin-pulse" />
+                  )}
+                  {elevatedState.id === 'dl' && (
+                    <circle cx={elevatedState.pin.x} cy={elevatedState.pin.y} r="9" className="india-delhi-ring" />
+                  )}
+                  <circle
+                    cx={elevatedState.pin.x}
+                    cy={elevatedState.pin.y}
+                    r={elevatedState.id === 'mh' ? 5.2 : 4}
+                    className={elevatedState.id === 'mh' ? 'india-pin-dot is-hq' : 'india-pin-dot'}
+                  />
+                </g>
+              </g>
+            )}
           </svg>
 
           {hoverInfo && (
@@ -178,7 +228,11 @@ export function IndiaPresenceMap({ compact = false }) {
               role="tab"
               aria-selected={activeId === state.id}
               className={activeId === state.id ? 'india-state-pill is-active' : 'india-state-pill'}
-              onMouseEnter={() => setActiveId(state.id)}
+              onMouseEnter={() => {
+                setActiveId(state.id);
+                setHoveredServedId(state.id);
+              }}
+              onMouseLeave={() => setHoveredServedId(null)}
               onClick={() => setActiveId(state.id)}
             >
               <MapPin size={14} aria-hidden="true" />
