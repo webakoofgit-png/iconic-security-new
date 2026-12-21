@@ -1,5 +1,25 @@
 import { useEffect } from 'react';
-import { ArrowDown, ArrowUpRight, Cctv, CheckCircle2, Flame, Landmark, Phone, Shield, Truck } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Award,
+  Building2,
+  Cctv,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Landmark,
+  Leaf,
+  Phone,
+  Radio,
+  ScanEye,
+  SearchCheck,
+  Shield,
+  ShieldCheck,
+  SprayCan,
+  Truck,
+  Wifi,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { consultation, services } from '../../app/navigation';
 import {
@@ -28,7 +48,7 @@ function Entries({ items, ordered = false, className }) {
 }
 
 export function ServiceDetail({ service }) {
-  const { theme, image, video, photos, eventPhotos, introduction, focus, offerings, capabilities } = serviceDetails[service.path];
+  const { theme, image, video, heroVideo, videoMode, photos, eventPhotos, introduction, focus, offerings, capabilities } = serviceDetails[service.path];
   const slug = service.path.slice(service.path.lastIndexOf('/') + 1);
   const enquiry = consultation.path + '?' + new URLSearchParams({ service: slug });
   const extra = serviceCopy[service.path];
@@ -55,8 +75,97 @@ export function ServiceDetail({ service }) {
 
   return (
     <article className={'service-detail detail-' + theme}>
-      {video && <ServiceStory key={video} theme={theme} video={video} title={service.title} />}
-      {theme === 'pest' ? <h1 className="detail-hidden-title">{service.title}</h1> : (
+      {video && <ServiceStory key={video} theme={theme} video={video} videoMode={videoMode} title={service.title} />}
+      {theme === 'pest' ? (
+        <section className="pest-intro-band" aria-labelledby="pest-page-title">
+          <div className="shell pest-intro-grid">
+            <div className="pest-intro-copy">
+              <Link className="detail-back" to="/services">All services</Link>
+              <p className="pest-badge">
+                <Award size={15} aria-hidden="true" /> Govt. Certified Pest Control &amp; Fumigation Agency
+              </p>
+              <h1 id="pest-page-title">{service.title}</h1>
+              <p>{introduction}</p>
+              <ul className="pest-highlights">
+                <li><ShieldCheck size={17} aria-hidden="true" /><span>6-Month Written Warranty</span></li>
+                <li><Leaf size={17} aria-hidden="true" /><span>Herbal &amp; Eco-Friendly Options</span></li>
+                <li><Clock size={17} aria-hidden="true" /><span>24&times;7 Inspection &amp; Support</span></li>
+                <li><Building2 size={17} aria-hidden="true" /><span>Residential &amp; Commercial AMC</span></li>
+              </ul>
+              <div className="pest-hero-actions">
+                <Link className="button button-gold" to={enquiry}>
+                  {consultation.title} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+                <a className="button" href="tel:+918180903634">
+                  <Phone size={16} aria-hidden="true" /> Call 8180903634
+                </a>
+                <a className="detail-jump" href="#offerings">View treatments <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <div className="pest-intro-media">
+              <img src={image} alt="Iconic pest control technician spraying residential perimeter" width="1200" height="896" />
+              <div className="pest-floating-card">
+                <ShieldCheck size={20} aria-hidden="true" />
+                <div>
+                  <strong>100% Certified Protocols</strong>
+                  <span>Safe for homes, kitchens, offices &amp; warehouses</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : theme === 'digital' ? (
+        <section className="digital-hero-band" aria-labelledby="digital-page-title">
+          <div className="shell digital-hero-grid">
+            <div className="digital-hero-copy">
+              <Link className="detail-back" to="/services">All services</Link>
+              <p className="digital-badge">
+                <Cctv size={15} aria-hidden="true" /> 24&times;7 Electronic Surveillance &amp; Control
+              </p>
+              <h1 id="digital-page-title">{service.title}</h1>
+              <p>{introduction}</p>
+              <ul className="digital-highlights">
+                <li><Cctv size={17} aria-hidden="true" /><span>HD &amp; IP Camera Networks</span></li>
+                <li><Wifi size={17} aria-hidden="true" /><span>Wireless Construction CCTV</span></li>
+                <li><Radio size={17} aria-hidden="true" /><span>Alarm &amp; Patrol Dispatch</span></li>
+                <li><ScanEye size={17} aria-hidden="true" /><span>Central Control Room</span></li>
+              </ul>
+              <div className="digital-hero-actions">
+                <Link className="button button-gold" to={enquiry}>
+                  {consultation.title} <ArrowUpRight size={17} aria-hidden="true" />
+                </Link>
+                <a className="button button-glass" href={companyContact.phoneHref}>
+                  <Phone size={16} aria-hidden="true" /> Call {companyContact.phone}
+                </a>
+                <a className="detail-jump" href="#offerings">Explore systems <ArrowDown size={16} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <div className="digital-hero-media">
+              {heroVideo ? (
+                <video
+                  src={heroVideo}
+                  poster={image}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Digital security surveillance video"
+                />
+              ) : (
+                <img src={image} alt="24x7 electronic security command center video wall" width="1376" height="768" fetchPriority="high" />
+              )}
+              <div className="digital-floating-card">
+                <ScanEye size={20} aria-hidden="true" />
+                <div>
+                  <strong>Live Command-Room Oversight</strong>
+                  <span>Integrated with static guards, QRTs &amp; mobile patrols</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
         <div className="detail-hero">
           <div className="detail-hero-media"><img src={image} alt="" width="765" height="509" fetchPriority="high" /></div>
           <div className="shell detail-hero-shell">
@@ -64,7 +173,6 @@ export function ServiceDetail({ service }) {
               <Link className="detail-back" to="/services">All services</Link>
               <h1>{theme === 'facility' ? 'Facility Management' : service.title}</h1>
               <p>{introduction}</p>
-              {theme === 'digital' && <p className="detail-camera-label"><Cctv size={19} aria-hidden="true" /> CCTV, IP &amp; Control-Room Surveillance</p>}
               <div className="detail-hero-actions">
                 {theme === 'facility' && <Link className="button button-gold" to={enquiry}>{consultation.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>}
                 <a className="detail-jump" href="#offerings">View offerings <ArrowDown size={16} aria-hidden="true" /></a>
@@ -74,11 +182,133 @@ export function ServiceDetail({ service }) {
         </div>
       )}
 
-      {theme === 'digital' && <ServiceStory key={theme} theme={theme} image={image} />}
+      {theme === 'pest' ? (
+        <>
+          <section className="pest-process-band" aria-labelledby="detail-capabilities-title">
+            <div className="shell">
+              <div className="pest-section-head">
+                <p className="pest-eyebrow">3-Step Protection Workflow</p>
+                <h2 id="detail-capabilities-title">How a site visit works</h2>
+              </div>
+              <ol className="pest-step-grid">
+                {capabilities.map(([title, description], index) => {
+                  const StepIcon = [SearchCheck, SprayCan, ShieldCheck][index] || ShieldCheck;
+                  return (
+                    <li key={title} className="pest-step-card">
+                      <div className="pest-step-top">
+                        <span className="pest-step-num">0{index + 1}</span>
+                        <span className="pest-step-icon"><StepIcon size={20} aria-hidden="true" /></span>
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
 
-      {theme === 'pest' ? <>{capabilitiesSection}{offeringsSection}</> : <>{offeringsSection}{capabilitiesSection}</>}
+          <section className="detail-offerings shell" id="offerings" aria-labelledby="detail-offerings-title">
+            <div className="pest-section-head">
+              <p className="pest-eyebrow pest-eyebrow-dark">Targeted Pest Control</p>
+              <h2 id="detail-offerings-title">{focus}</h2>
+            </div>
+            <Entries items={offerings} className="detail-offering-list pest-offering-grid" />
+          </section>
 
-      {extra && (
+          <section className="pest-sectors-band" aria-labelledby="pest-sectors-title">
+            <div className="shell pest-sectors-grid">
+              <div className="pest-sectors-card">
+                <p className="pest-eyebrow">Where We Operate</p>
+                <h2 id="pest-sectors-title">Properties &amp; annual contracts</h2>
+                <p>
+                  Customized one-time treatments and Annual Maintenance Contracts (AMC) scheduled around your operating hours and occupancy.
+                </p>
+                <ul className="pest-property-list">
+                  {[
+                    'Residences, Apartments & Housing Societies',
+                    'Warehouses & Stored Grain Facilities',
+                    'Commercial Complexes & IT Offices',
+                    'Hotels, Resorts & Restaurants',
+                    'Hospitals, Hostels & Industrial Sites',
+                    'Pre- & Post-Construction Anti-Termite Sites',
+                  ].map((sector) => (
+                    <li key={sector}><CheckCircle2 size={16} aria-hidden="true" /><span>{sector}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <div className="pest-sectors-visual">
+                <img src="/images/pest-inspection.webp" alt="Technician inspecting kitchen plumbing lines for pest entry points" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </section>
+        </>
+      ) : theme === 'digital' ? (
+        <>
+          <section className="digital-process-band" aria-labelledby="detail-capabilities-title">
+            <div className="shell">
+              <div className="digital-section-head">
+                <p className="digital-eyebrow">3-Phase Surveillance Deployment</p>
+                <h2 id="detail-capabilities-title">How we plan and monitor your site</h2>
+              </div>
+              <ol className="digital-step-grid">
+                {capabilities.map(([title, description], index) => {
+                  const StepIcon = [ScanEye, Cctv, Radio][index] || Cctv;
+                  return (
+                    <li key={title} className="digital-step-card">
+                      <div className="digital-step-top">
+                        <span className="digital-step-num">0{index + 1}</span>
+                        <span className="digital-step-icon"><StepIcon size={20} aria-hidden="true" /></span>
+                      </div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </section>
+
+          <section className="detail-offerings shell" id="offerings" aria-labelledby="detail-offerings-title">
+            <div className="digital-section-head">
+              <p className="digital-eyebrow">Integrated Electronic Systems</p>
+              <h2 id="detail-offerings-title">{focus}</h2>
+            </div>
+            <Entries items={offerings} className="detail-offering-list digital-offering-grid" />
+          </section>
+
+          <section className="digital-ecosystem-band" aria-labelledby="digital-ecosystem-title">
+            <div className="shell digital-ecosystem-grid">
+              <div className="digital-ecosystem-card">
+                <p className="digital-eyebrow">Connected Ground Response</p>
+                <h2 id="digital-ecosystem-title">Surveillance linked with live manpower</h2>
+                <p>
+                  Cameras deliver far stronger protection when backed by trained teams on the ground. Our control room connects video alerts directly to field units.
+                </p>
+                <ul className="digital-ecosystem-list">
+                  {[
+                    'Static Guards & Gatehouse Verification',
+                    'Quick Reaction Teams (2-Minute Campus SLA)',
+                    'Two-Way Radio Mobile Patrol Dispatch',
+                    'Wireless Night Security for Construction Sites',
+                    'Centralized Multi-Facility Parking Monitoring',
+                    'GPRS & Live Camera Escort on Cash-in-Transit Vans',
+                  ].map((item) => (
+                    <li key={item}><CheckCircle2 size={16} aria-hidden="true" /><span>{item}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <div className="digital-ecosystem-visual">
+                <img src="/images/digital/digital-perimeter.jpg" alt="Wireless bullet and PTZ dome CCTV cameras guarding an industrial perimeter" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </section>
+        </>
+      ) : (
+        <>{offeringsSection}{capabilitiesSection}</>
+      )}
+
+      {extra && theme !== 'pest' && theme !== 'digital' && (
         <section className="detail-offerings shell" aria-labelledby="service-coverage-title">
           <h2 id="service-coverage-title">{extra.heading}</h2>
           <Entries items={extra.entries} className="detail-offering-list" />

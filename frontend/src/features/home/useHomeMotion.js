@@ -19,6 +19,7 @@ export function useHomeMotion(root) {
         .from('.hero-copy > :not(h1)', { y: 18, opacity: 0, duration: 0.5, stagger: 0.08 }, 0.35);
 
       for (const item of root.current.querySelectorAll('[data-reveal]')) {
+        if (item.closest('.home-metrics-grid, .home-differentiators, .home-principles')) continue;
         gsap.from(item, {
           y: conditions.desktop ? 42 : 22,
           opacity: 0.45,
@@ -28,6 +29,41 @@ export function useHomeMotion(root) {
           scrollTrigger: { trigger: item, start: 'top 90%', once: true },
         });
       }
+
+      gsap.from('.home-metrics-grid .metric-card', {
+        y: 24,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        immediateRender: false,
+        scrollTrigger: { trigger: '.home-metrics-grid', start: 'top 92%', once: true },
+      });
+
+      gsap.from('.home-differentiators .diff-card', {
+        y: 32,
+        scale: 0.97,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        immediateRender: false,
+        scrollTrigger: { trigger: '.home-differentiators', start: 'top 88%', once: true },
+      });
+
+      gsap.from('.home-principles li', {
+        y: 34,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.09,
+        ease: 'back.out(1.3)',
+        clearProps: 'transform',
+        immediateRender: false,
+        scrollTrigger: { trigger: '.home-principles ul', start: 'top 88%', once: true },
+      });
 
       for (const chapter of root.current.querySelectorAll('.service-chapter')) {
         const image = chapter.querySelector('.chapter-image img');
