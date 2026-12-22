@@ -34,6 +34,7 @@ import {
 } from '../clientCopy';
 import { serviceDetails } from './serviceDetails';
 import { ServiceStory } from './ServiceStory';
+import { DigitalSecurityView } from './DigitalSecurityView';
 import './serviceDetail.css';
 
 function Entries({ items, ordered = false, className }) {
@@ -56,6 +57,10 @@ export function ServiceDetail({ service }) {
   useEffect(() => {
     document.title = service.title + ' | Iconic Security';
   }, [service.title]);
+
+  if (theme === 'digital') {
+    return <DigitalSecurityView service={service} detail={serviceDetails[service.path]} enquiry={enquiry} />;
+  }
 
   const offeringsSection = (
     <section className="detail-offerings shell" id="offerings" aria-labelledby="detail-offerings-title">
