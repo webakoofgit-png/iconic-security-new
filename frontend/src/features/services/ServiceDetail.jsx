@@ -35,6 +35,7 @@ import {
 import { serviceDetails } from './serviceDetails';
 import { ServiceStory } from './ServiceStory';
 import { DigitalSecurityView } from './DigitalSecurityView';
+import { SecurityServicesView } from './SecurityServicesView';
 import './serviceDetail.css';
 
 function Entries({ items, ordered = false, className }) {
@@ -60,6 +61,9 @@ export function ServiceDetail({ service }) {
 
   if (theme === 'digital') {
     return <DigitalSecurityView service={service} detail={serviceDetails[service.path]} enquiry={enquiry} />;
+  }
+  if (theme === 'security') {
+    return <SecurityServicesView service={service} detail={serviceDetails[service.path]} extra={extra} enquiry={enquiry} />;
   }
 
   const offeringsSection = (

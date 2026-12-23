@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowUpRight, Award, CheckCircle2, MapPin, Phone, Quote, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Award, CheckCircle2, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { consultation, services } from '../app/navigation';
 import { Page } from './Pages';
+import { AboutPage } from './about/AboutPage';
 import { RecruitmentForm } from './careers/RecruitmentForm';
 import { IndiaPresenceMap } from '../components/IndiaPresenceMap';
 import {
@@ -11,11 +12,8 @@ import {
   companyCredentials,
   companyIntroduction,
   companyStats,
-  companyValues,
-  founderThoughts,
   homeDifferentiators,
   industriesServed,
-  whyUsPillars,
 } from './clientCopy';
 import './companyPages.css';
 
@@ -54,130 +52,6 @@ function ServiceCards() {
         </article>
       ))}
     </div>
-  );
-}
-
-function About() {
-  return (
-    <Page
-      title="About Us"
-      heading={companyContact.legalName}
-      eyebrow="Established 2007 · Pune, Maharashtra"
-    >
-      <div className="about-hero-split">
-        <div className="about-hero-copy">
-          <p className="about-lead">{companyIntroduction}</p>
-          <div className="about-hero-actions">
-            <Action to={consultation.path}>{consultation.title}</Action>
-            <Link className="card-link about-profile-link" to="/company-profile">
-              View printable company profile <ArrowUpRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-        <figure className="about-visual-frame">
-          <img
-            src="/images/about/about-hero.jpg"
-            alt="Uniformed Iconic Security corporate officers in a modern lobby"
-            width="1376"
-            height="768"
-          />
-          <figcaption>
-            <ShieldCheck size={17} aria-hidden="true" />
-            <span>10,000+ Trained Security &amp; Facility Personnel Across India</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="company-stats-row">
-        {companyStats.map(({ value, label, detail }) => (
-          <div className="company-stat" key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-            <p>{detail}</p>
-          </div>
-        ))}
-      </div>
-
-      <section className="founder-spotlight founder-spotlight-visual" aria-labelledby="founder-heading">
-        <div className="founder-portrait">
-          <img
-            src="/images/about/about-founder.jpg"
-            alt="Executive security leadership portrait representing Indian Army discipline"
-            width="1200"
-            height="896"
-            loading="lazy"
-          />
-        </div>
-        <div className="founder-meta">
-          <p className="panel-eyebrow"><Award size={15} aria-hidden="true" /> Thoughts of Founder</p>
-          <h2 id="founder-heading">{companyContact.founder.name}</h2>
-          <p className="founder-role">{companyContact.founder.title}</p>
-          <p className="founder-exp">{companyContact.founder.experience}</p>
-          <p className="founder-motto"><Quote size={16} aria-hidden="true" /> {companyContact.motto}</p>
-          <div className="founder-body">
-            {founderThoughts.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="company-section" aria-labelledby="values-heading">
-        <div className="about-ops-split">
-          <div>
-            <h2 id="values-heading" className="about-section-heading">Mission, Vision &amp; Operational Standards</h2>
-            <p className="about-section-sub">
-              Every guard, supervisor, and facility team operates under strict multi-level background verification,
-              structured induction training, and 24&times;7 control-room oversight.
-            </p>
-            <figure className="about-visual-frame about-ops-photo">
-              <img
-                src="/images/about/about-operations.jpg"
-                alt="24x7 security operations control room and personnel shift briefing"
-                width="1376"
-                height="768"
-                loading="lazy"
-              />
-              <figcaption>
-                <Award size={17} aria-hidden="true" />
-                <span>24&times;7 Control Room Monitoring &amp; Night Surprise Audits</span>
-              </figcaption>
-            </figure>
-          </div>
-          <div className="about-values-stack">
-            {companyValues.map(([title, description]) => (
-              <article className="company-card" key={title}>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="company-section" aria-labelledby="credentials-heading">
-        <h2 id="credentials-heading">Statutory Licensing &amp; Credentials</h2>
-        <div className="company-grid">
-          {companyCredentials.map(({ title, detail }) => (
-            <article className="company-card company-card-accent" key={title}>
-              <ShieldCheck size={22} aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="company-section" aria-labelledby="why-us-heading">
-        <h2 id="why-us-heading">Why Us</h2>
-        <div className="company-grid">
-          {whyUsPillars.map(([title, description]) => (
-            <article className="company-card" key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </Page>
   );
 }
 
@@ -434,7 +308,7 @@ function RequestPage({ kind }) {
 }
 
 export const companyPages = {
-  '/about': <About />,
+  '/about': <AboutPage />,
   '/clientele': <Clientele />,
   '/media': <Media />,
   '/careers': <Careers />,
