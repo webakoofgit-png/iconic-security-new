@@ -272,6 +272,34 @@
   border-top: 3px solid var(--gold);
   box-shadow: var(--shadow-elevated);
 }
+.contact-aside-pest {
+  background: linear-gradient(155deg, #1b3629 0%, #0d2219 100%);
+  border-top-color: #9ed176;
+}
+.contact-aside-pest .panel-eyebrow,
+.contact-aside-pest .contact-motto,
+.contact-aside-pest .contact-details-list svg,
+.contact-aside-pest .contact-aside-note svg,
+.contact-aside-pest .contact-highlights-list svg {
+  color: #b7e48b;
+}
+.contact-highlights-list {
+  display: grid;
+  gap: .55rem;
+  margin-top: 1.15rem;
+  padding: .9rem 1rem;
+  border-radius: .65rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.contact-highlights-list li {
+  display: flex;
+  align-items: start;
+  gap: .5rem;
+  font-size: .86rem;
+  color: #e6eef5;
+}
+.contact-highlights-list svg { color: var(--gold); flex: none; margin-top: .18rem; }
 .contact-aside-card h2 { font-size: 1.5rem; color: #ffffff; }
 .contact-motto { margin-top: .35rem; font-size: .88rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 .contact-details-list { display: grid; gap: 1.15rem; margin-top: 1.5rem; }
@@ -338,12 +366,87 @@
 .company-form .button { justify-self: start; margin: .25rem 0 0; }
 .company-print { cursor: pointer; }
 
+.subservice-picker {
+  margin: .15rem 0;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1px solid #cdd8e3;
+  border-radius: .65rem;
+  background: #f6f8fb;
+}
+.subservice-picker legend {
+  padding-inline: .45rem;
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--navy);
+}
+.subservice-picker legend span {
+  font-weight: 600;
+  color: var(--royal-navy);
+}
+.subservice-actions {
+  display: flex;
+  gap: .65rem;
+  margin-bottom: .75rem;
+}
+.subservice-action-btn {
+  padding: .25rem .65rem;
+  border-radius: 99rem;
+  border: 1px solid #c0cddb;
+  background: #ffffff;
+  color: var(--navy);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.subservice-action-btn:hover {
+  border-color: var(--royal-navy);
+  background: var(--blue-surface);
+}
+.subservice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+}
+.company-form label.subservice-option {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .58rem .75rem;
+  border-radius: .48rem;
+  border: 1px solid #ced9e4;
+  background: #ffffff;
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.company-form label.subservice-option:hover {
+  border-color: var(--royal-navy);
+  background: #f3f7fc;
+}
+.company-form label.subservice-option.is-selected {
+  border-color: var(--navy);
+  background: rgba(11, 31, 53, 0.08);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--navy);
+}
+.company-form label.subservice-option input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--navy);
+  flex: none;
+}
+
 @media (max-width: 62rem) {
   .company-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .founder-spotlight, .founder-spotlight-visual, .about-hero-split, .about-ops-split, .company-split-panel, .contact-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 38rem) {
-  .company-stats-row, .checklist-grid, .company-form { grid-template-columns: 1fr; }
+  .company-stats-row, .checklist-grid, .company-form, .subservice-grid { grid-template-columns: 1fr; }
 }
 @media print {
   body:has(.company-print) :is(.site-header, .site-footer, .skip-link, .company-print, .company-card a) { display: none; }

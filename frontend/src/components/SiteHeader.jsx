@@ -7,14 +7,24 @@ import { companyContact } from '../features/clientCopy';
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [focusWithin, setFocusWithin] = useState(false);
   const menuButton = useRef(null);
   const servicesButton = useRef(null);
   const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     setMenuOpen(false);
     setServicesOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
 
   function closeOnEscape(event) {
     if (event.key !== 'Escape') return;
@@ -27,8 +37,23 @@ export function SiteHeader() {
     }
   }
 
+  const isHeaderVisible = !isHome || scrolled || menuOpen || servicesOpen || focusWithin;
+  const activeService = services.find(({ path }) => path === location.pathname);
+  const consultationPath = activeService
+    ? `${consultation.path}?${new URLSearchParams({ service: activeService.path.slice(activeService.path.lastIndexOf('/') + 1) })}`
+    : consultation.path;
+
   return (
-    <header className="site-header" onKeyDown={closeOnEscape}>
+    <header
+      className={`site-header${isHome ? ' site-header--scroll-reveal' : ''}${isHome && isHeaderVisible ? ' is-visible' : ''}`}
+      onKeyDown={closeOnEscape}
+      onFocus={() => setFocusWithin(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setFocusWithin(false);
+        }
+      }}
+    >
       <div className="header-topbar">
         <div className="shell header-topbar-inner">
           <span className="header-credential">
@@ -91,7 +116,7 @@ export function SiteHeader() {
             ))}
             <li><NavLink to="/contact">Contact</NavLink></li>
           </ul>
-          <Link className="button button-gold" to={consultation.path}>
+          <Link className="button button-gold" to={consultationPath}>
             {consultation.title}<ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </nav>

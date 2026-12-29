@@ -6,7 +6,6 @@ import {
   Building2,
   Cctv,
   CheckCircle2,
-  Clock,
   Flame,
   Landmark,
   Leaf,
@@ -35,6 +34,7 @@ import {
 import { serviceDetails } from './serviceDetails';
 import { ServiceStory } from './ServiceStory';
 import { DigitalSecurityView } from './DigitalSecurityView';
+import { SecurityServicesView } from './SecurityServicesView';
 import './serviceDetail.css';
 
 function Entries({ items, ordered = false, className }) {
@@ -60,6 +60,9 @@ export function ServiceDetail({ service }) {
 
   if (theme === 'digital') {
     return <DigitalSecurityView service={service} detail={serviceDetails[service.path]} enquiry={enquiry} />;
+  }
+  if (theme === 'security') {
+    return <SecurityServicesView service={service} detail={serviceDetails[service.path]} extra={extra} enquiry={enquiry} />;
   }
 
   const offeringsSection = (
@@ -94,7 +97,6 @@ export function ServiceDetail({ service }) {
               <ul className="pest-highlights">
                 <li><ShieldCheck size={17} aria-hidden="true" /><span>6-Month Written Warranty</span></li>
                 <li><Leaf size={17} aria-hidden="true" /><span>Herbal &amp; Eco-Friendly Options</span></li>
-                <li><Clock size={17} aria-hidden="true" /><span>24&times;7 Inspection &amp; Support</span></li>
                 <li><Building2 size={17} aria-hidden="true" /><span>Residential &amp; Commercial AMC</span></li>
               </ul>
               <div className="pest-hero-actions">

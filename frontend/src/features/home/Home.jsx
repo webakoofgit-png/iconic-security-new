@@ -23,7 +23,6 @@ import {
   companyContact,
   companyCredentials,
   companyIntroduction,
-  companyStats,
   firefightingPackage,
   homeDifferentiators,
   industriesServed,
@@ -34,20 +33,69 @@ import { chapters } from './chapters';
 import { useHomeMotion } from './useHomeMotion';
 import './home.css';
 
-const principles = [
-  { title: 'Trust', text: 'Built on Indian Army ethics—integrity, discipline, and accountability at every post.', Icon: ShieldCheck },
-  { title: 'Protection', text: 'Static guards, QRTs, mobile patrols, and CCTV tailored to your premises and risk profile.', Icon: Building2 },
-  { title: 'Precision', text: 'Multi-level background checks, post-wise training, and documented handover routines.', Icon: Crosshair },
-  { title: 'Excellence', text: '24×7 operational control, night surprise checks, and responsive action on client feedback.', Icon: SlidersHorizontal },
+const heroSlides = [
+  {
+    id: 'security',
+    title: 'Security Services',
+    tag: 'Static Guards · QRT · Escorts',
+    image: '/images/about/about-hero.jpg',
+    path: '/services/security',
+  },
+  {
+    id: 'facility',
+    title: 'Facility Management',
+    tag: 'Housekeeping · MEP · Property',
+    image: '/images/housekeeping/housekeeping4.jpeg',
+    path: '/services/facility-management',
+  },
+  {
+    id: 'pest',
+    title: 'Pest Control',
+    tag: 'Certified Herbal & Termite Care',
+    image: '/images/pest%20control/pest%207.jpeg',
+    path: '/services/pest-control',
+  },
+  {
+    id: 'digital',
+    title: 'Digital Security',
+    tag: '24×7 CCTV & Control Rooms',
+    image: '/images/digital/digital-command.jpg',
+    path: '/services/digital-security',
+  },
+];
+
+const galleryImages = {
+  security: '/images/about/about-hero.jpg',
+  facility: '/images/housekeeping/housekeeping5.jpeg',
+  pest: '/images/pest%20control/pest%207.jpeg',
+  digital: '/images/digital/digital-command.jpg',
+};
+
+const animatedStats = [
+  { countTo: 2007, prefix: '', suffix: '', comma: false, label: 'Operating Legacy', detail: 'Rooted in Indian Army discipline' },
+  { countTo: 10000, prefix: '', suffix: '+', comma: true, label: 'Trained Personnel', detail: 'Vetted officers & guards across India' },
+  { countTo: 250, prefix: '', suffix: '+', comma: false, label: 'Enterprise Clients', detail: 'Corporate, industrial & govt. sites' },
+  { countTo: 2, prefix: '', suffix: ' Min', comma: false, label: 'QRT Campus SLA', detail: '3-shift armed rapid reaction readiness' },
+];
+
+const marqueeItems = [
+  'PSARA LICENSED — GOVT. OF MAHARASHTRA',
+  'EX-INDIAN ARMY LEADERSHIP',
+  '10,000+ PAN-INDIA WORKFORCE',
+  '24×7 QUICK REACTION TEAM (QRT)',
+  'BANKING & CASH-IN-TRANSIT',
+  'FIRE FIGHTING & SAFETY AUDITS',
+  'FACILITY & PROPERTY MANAGEMENT',
+  'ISO 9001 QUALITY STANDARDS',
 ];
 
 const divisionTabs = [
   {
     id: 'qrt',
-    label: 'Quick Reaction & Security',
+    label: 'Quick Reaction & Guarding',
     Icon: Shield,
-    eyebrow: qrtProfile.subtitle,
     title: qrtProfile.title,
+    subtitle: qrtProfile.subtitle,
     summary: qrtProfile.summary,
     points: [
       ...qrtProfile.composition.map((item) => `Shift Unit: ${item}`),
@@ -60,8 +108,8 @@ const divisionTabs = [
     id: 'banking',
     label: 'Banking & Cash Support',
     Icon: Landmark,
-    eyebrow: 'Financial & ATM Logistics',
     title: bankingSupport.title,
+    subtitle: 'Financial & ATM Logistics',
     summary: bankingSupport.summary,
     points: bankingSupport.items.slice(0, 8),
     ctaLabel: 'Request Banking Proposal',
@@ -69,21 +117,21 @@ const divisionTabs = [
   },
   {
     id: 'logistics',
-    label: 'Transport & Logistics',
+    label: 'Transport & Fleet Logistics',
     Icon: Truck,
-    eyebrow: 'GPS & Camera Fleet',
     title: transportLogistics.title,
+    subtitle: 'GPS & Camera Equipped Vans',
     summary: transportLogistics.summary,
     points: transportLogistics.items,
-    ctaLabel: 'View Logistics & Security',
+    ctaLabel: 'View All Divisions',
     ctaTo: '/services',
   },
   {
     id: 'firefighting',
-    label: 'Fire Fighting & Safety',
+    label: 'Fire Fighting & Prevention',
     Icon: Flame,
-    eyebrow: 'Audited Fire Protection',
     title: firefightingPackage.title,
+    subtitle: 'Audited Safety & Drills',
     summary: firefightingPackage.summary,
     points: [
       ...firefightingPackage.packageItems.slice(0, 4),
@@ -94,46 +142,21 @@ const divisionTabs = [
   },
 ];
 
-const bannerImages = [
-  ['/images/security.webp', '/images/iconic%20security%20service/bouncer7.jpeg'],
-  ['/images/housekeeping/housekeeping4.jpeg', '/images/housekeeping/housekeeping5.jpeg'],
-  ['/images/pest.webp', '/images/pest%20control/pest%207.jpeg'],
-  ['/images/digital.webp', '/images/iconic%20security%20service/security10.jpeg'],
+const principles = [
+  { title: 'Trust', text: 'Indian Army ethics—integrity, discipline, and clear accountability at every post.', Icon: ShieldCheck },
+  { title: 'Protection', text: 'Static guards, QRTs, mobile patrols, and CCTV matched to site risk.', Icon: Building2 },
+  { title: 'Precision', text: 'Multi-level background checks, post-wise training, and documented handovers.', Icon: Crosshair },
+  { title: 'Excellence', text: '24×7 control support, unannounced night checks, and prompt feedback action.', Icon: SlidersHorizontal },
 ];
-
-const banners = chapters.flatMap((chapter, index) =>
-  bannerImages[index].map((src) => ({ src, chapter }))
-);
-
-function ServiceChapter({ chapter }) {
-  return (
-    <section id={chapter.id} className={'service-chapter chapter-' + chapter.id} aria-labelledby={chapter.id + '-title'}>
-      <div className="chapter-image">
-        <img src={chapter.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: chapter.imagePosition }} />
-        <span className="chapter-tag">{chapter.label}</span>
-      </div>
-      <div className="shell chapter-layout">
-        <div className="chapter-copy" data-reveal>
-          <h2 id={chapter.id + '-title'}>{chapter.title}</h2>
-          <p>{chapter.description}</p>
-          <ul className="chapter-pills">
-            {chapter.offerings.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <Link className="home-link" to={chapter.path} aria-label={'Explore ' + chapter.title}>
-            Explore service <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 export function Home() {
   const root = useRef(null);
   const [slide, setSlide] = useState(0);
+  const [activeGallery, setActiveGallery] = useState(chapters[0].id);
   const [activeDivision, setActiveDivision] = useState(divisionTabs[0].id);
-  const current = banners[slide];
+  const currentSlide = heroSlides[slide];
   const currentDivision = divisionTabs.find((tab) => tab.id === activeDivision) || divisionTabs[0];
+
   useHomeMotion(root);
 
   useEffect(() => {
@@ -142,72 +165,110 @@ export function Home() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if (!document.hidden) setSlide((index) => (index + 1) % banners.length);
-    }, 3600);
+      if (!document.hidden) setSlide((index) => (index + 1) % heroSlides.length);
+    }, 4500);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <div className="home" ref={root}>
+    <div className="hp" ref={root}>
       <div className="home-scroll-progress" aria-hidden="true" />
 
-      <section className="home-hero" aria-labelledby="home-title">
-        <div className="hero-image" aria-hidden="true">
-          {banners.map(({ src }, index) => (
+      {/* 1. CINEMATIC HERO WITH LIVE SERVICE CHAPTER RAIL */}
+      <section className="hp-hero" aria-labelledby="home-title">
+        <div className="hp-hero-media" aria-hidden="true">
+          {heroSlides.map((item, index) => (
             <img
-              key={src}
+              key={item.id}
               className={index === slide ? 'is-current' : undefined}
-              src={src}
+              src={item.image}
               alt=""
               fetchPriority={index === 0 ? 'high' : 'low'}
               decoding="async"
             />
           ))}
         </div>
-        <div className="shell hero-layout">
-          <div className="hero-copy">
-            <p className="hero-badge">
+
+        <div className="shell hp-hero-shell">
+          <div className="hp-hero-content">
+            <p className="hp-hero-kicker">
               <Award size={15} aria-hidden="true" />
-              PSARA Licensed &middot; Ex-Indian Army Led &middot; Established 2007
+              Pune HQ &mdash; Established 2007 &mdash; Ex-Indian Army Led
             </p>
-            <h1 id="home-title">
+            <h1 id="home-title" className="hp-hero-title">
               <span><span>Your safety is</span></span>
               <span><span>our business.</span></span>
             </h1>
-            <p className="hero-description">
-              {companyContact.legalName} delivers integrated guarding, Quick Reaction Teams, facility management,
-              banking cash logistics, pest control, and CCTV surveillance across India.
+            <p className="hp-hero-sub">
+              {companyContact.legalName} delivers PSARA-licensed guarding, 2-minute Quick Reaction Teams,
+              facility engineering, banking cash logistics, pest control, and 24&times;7 surveillance across India.
             </p>
-            <div className="enquiry-actions">
+            <div className="hp-hero-actions">
               <Link className="button button-gold" to={consultation.path}>
-                {consultation.title}<ArrowUpRight size={17} aria-hidden="true" />
+                {consultation.title} <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
-              <Link className="button button-glass" to="/quotation">
+              <Link className="button hp-btn-ghost" to="/quotation">
                 Request a quotation <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
+              <a className="hp-scroll-cue" href="#core-services">
+                Explore services <ArrowDown size={15} aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <div className="hero-banner-bar">
-            <a className="hero-scroll" href="#core-services">
-              Explore our services <ArrowDown size={16} aria-hidden="true" />
-            </a>
-            <div className="hero-slide-meta">
-              <Link to={current.chapter.path} className="hero-banner-service">{current.chapter.title}</Link>
-              <span className="hero-slide-dots" aria-hidden="true">
-                {banners.map((_, index) => (
-                  <i key={index} className={index === slide ? 'is-active' : undefined} />
-                ))}
-              </span>
-            </div>
+
+          <div className="hp-hero-rail" aria-label="Featured service chapters">
+            {heroSlides.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                className={index === slide ? 'hp-rail-item is-active' : 'hp-rail-item'}
+                onClick={() => setSlide(index)}
+                onMouseEnter={() => setSlide(index)}
+              >
+                <span className="hp-rail-num">0{index + 1}</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <span>{item.tag}</span>
+                </div>
+                <Link
+                  to={item.path}
+                  className="hp-rail-go"
+                  aria-label={'Open ' + item.title}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="home-metrics" aria-label="Company scale and readiness">
-        <div className="shell home-metrics-grid">
-          {companyStats.map(({ value, label, detail }) => (
-            <div className="metric-card" key={label} data-reveal>
-              <strong>{value}</strong>
+      {/* 2. KINETIC CREDENTIALS MARQUEE */}
+      <div className="hp-marquee" aria-label="Company highlights">
+        <div className="hp-marquee-track">
+          {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+            <span key={idx} className="hp-marquee-item">
+              <i aria-hidden="true" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. ANIMATED SCALE & READINESS COUNTERS */}
+      <section className="hp-metrics" aria-label="Company scale and readiness">
+        <div className="shell hp-metrics-grid">
+          {animatedStats.map(({ countTo, prefix, suffix, comma, label, detail }) => (
+            <div className="hp-metric" key={label} data-reveal>
+              <strong
+                data-count-to={countTo}
+                data-count-prefix={prefix}
+                data-count-suffix={suffix}
+                data-count-comma={comma ? 'true' : 'false'}
+              >
+                {prefix}{comma ? countTo.toLocaleString('en-US') : countTo}{suffix}
+              </strong>
               <span>{label}</span>
               <p>{detail}</p>
             </div>
@@ -215,186 +276,256 @@ export function Home() {
         </div>
       </section>
 
-      <section className="shell home-core" id="core-services" aria-labelledby="core-title">
-        <div className="home-section-heading" data-reveal>
-          <div>
-            <p className="eyebrow">Integrated Solutions</p>
-            <h2 id="core-title">Our core services</h2>
-            <p>Tailored security, facility management, pest control, and electronic surveillance for every premise.</p>
+      {/* 4. EXPANDING HORIZONTAL GALLERY FOR CORE SERVICES */}
+      <section className="hp-services" id="core-services" aria-labelledby="core-title">
+        <div className="shell">
+          <div className="hp-section-head">
+            <div>
+              <h2>Integrated site services</h2>
+              <p>Hover or select a division to expand its coverage scope, or open the full directory.</p>
+            </div>
+            <Link className="home-link" to="/services">View all services <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
-          <Link className="home-link" to="/services">View all services <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <div className="home-service-grid">
-          {chapters.map((chapter) => <ServiceChapter key={chapter.id} chapter={chapter} />)}
+
+          <div className="hp-gallery" role="list">
+            {chapters.map((chapter, index) => {
+              const isExpanded = activeGallery === chapter.id;
+              return (
+                <article
+                  key={chapter.id}
+                  role="listitem"
+                  className={isExpanded ? 'hp-gallery-panel is-expanded' : 'hp-gallery-panel'}
+                  onMouseEnter={() => setActiveGallery(chapter.id)}
+                  onFocus={() => setActiveGallery(chapter.id)}
+                  onClick={() => setActiveGallery(chapter.id)}
+                >
+                  <div className="hp-gallery-media">
+                    <img
+                      src={galleryImages[chapter.id] || chapter.image}
+                      alt=""
+                      decoding="async"
+                      style={{ objectPosition: chapter.imagePosition }}
+                    />
+                  </div>
+                  <div className="hp-gallery-overlay">
+                    <div className="hp-gallery-top">
+                      <span className="hp-gallery-index">0{index + 1}</span>
+                      <span className="hp-gallery-label">{chapter.label}</span>
+                    </div>
+                    <div className="hp-gallery-body">
+                      <h3>{chapter.title}</h3>
+                      <p>{chapter.description}</p>
+                      <ul className="hp-gallery-offerings">
+                        {chapter.offerings.map((item) => <li key={item}>{item}</li>)}
+                      </ul>
+                      <Link className="hp-gallery-link" to={chapter.path}>
+                        Explore {chapter.title} <ArrowUpRight size={17} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <section className="home-divisions" aria-labelledby="divisions-title">
+      {/* 5. ASYMMETRIC FOUNDER & LEGACY SPREAD (WARM STONE) */}
+      <section className="hp-legacy" id="company-introduction" aria-labelledby="intro-title">
+        <div className="shell hp-legacy-grid">
+          <div className="hp-founder-stage">
+            <div className="hp-founder-photo">
+              <img
+                src="/images/about/about-founder.jpg"
+                alt="Executive leadership portrait representing Indian Army discipline"
+                width="1200"
+                height="896"
+              />
+            </div>
+            <blockquote className="hp-founder-quote">
+              <p>&ldquo;More than protecting lives, properties, assets, or cash&mdash;our job is making people feel safe. Always.&rdquo;</p>
+              <footer>
+                <strong>{companyContact.founder.name}</strong>
+                <span>{companyContact.founder.title} &middot; {companyContact.founder.experience}</span>
+              </footer>
+            </blockquote>
+          </div>
+
+          <div className="hp-legacy-copy">
+            <h2 id="intro-title">Built on Indian Army ethics. Trusted across India.</h2>
+            <p className="hp-legacy-lead">{companyIntroduction}</p>
+
+            <div className="hp-credentials-list">
+              {companyCredentials.map(({ title, detail }) => (
+                <div key={title} className="hp-cred-row">
+                  <ShieldCheck size={18} aria-hidden="true" />
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{detail}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="hp-legacy-footer">
+              <div className="hp-region-tag">
+                <MapPin size={16} aria-hidden="true" />
+                <span>{companyContact.regions.join(' · ')}</span>
+              </div>
+              <Link className="home-link" to="/about">Read founder&apos;s message &amp; profile <ArrowUpRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SPECIALIZED DIVISIONS COMMAND SWITCHER */}
+      <section className="hp-divisions" aria-labelledby="divisions-title">
         <div className="shell">
-          <div className="home-section-heading" data-reveal>
+          <div className="hp-section-head hp-section-head-dark">
             <div>
-              <p className="eyebrow">Specialized Capabilities</p>
-              <h2 id="divisions-title">Beyond standard guarding</h2>
-              <p>Explore our dedicated divisions for Quick Reaction Teams, Banking &amp; ATM Cash Logistics, Transport, and Fire Fighting.</p>
+              <h2 id="divisions-title">Specialized divisions</h2>
+              <p>Dedicated operational wings for tactical QRT response, banking cash management, fleet logistics, and fire safety.</p>
             </div>
           </div>
 
-          <div className="division-tabs" role="tablist" aria-label="Specialized service divisions" data-reveal>
-            {divisionTabs.map(({ id, label, Icon }) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={activeDivision === id}
-                className={activeDivision === id ? 'division-tab is-active' : 'division-tab'}
-                onClick={() => setActiveDivision(id)}
-              >
-                <Icon size={17} aria-hidden="true" />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
+          <div className="hp-div-split">
+            <div className="hp-div-nav" role="tablist" aria-label="Specialized service divisions">
+              {divisionTabs.map(({ id, label, subtitle, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeDivision === id}
+                  className={activeDivision === id ? 'hp-div-btn is-active' : 'hp-div-btn'}
+                  onClick={() => setActiveDivision(id)}
+                >
+                  <span className="hp-div-icon"><Icon size={18} aria-hidden="true" /></span>
+                  <div>
+                    <strong>{label}</strong>
+                    <span>{subtitle}</span>
+                  </div>
+                  <ArrowUpRight size={16} aria-hidden="true" className="hp-div-arrow" />
+                </button>
+              ))}
+            </div>
 
-          <div className="division-panel" role="tabpanel" data-reveal>
-            <div className="division-panel-intro">
-              <p className="eyebrow">{currentDivision.eyebrow}</p>
+            <div className="hp-div-stage" role="tabpanel" key={currentDivision.id}>
               <h3>{currentDivision.title}</h3>
               <p>{currentDivision.summary}</p>
+              <ul className="hp-div-points">
+                {currentDivision.points.map((point) => (
+                  <li key={point}>
+                    <CheckCircle2 size={16} aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
               <Link className="button button-gold" to={currentDivision.ctaTo}>
                 {currentDivision.ctaLabel} <ArrowUpRight size={17} aria-hidden="true" />
               </Link>
             </div>
-            <ul className="division-points">
-              {currentDivision.points.map((point) => (
-                <li key={point}>
-                  <CheckCircle2 size={17} aria-hidden="true" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
 
-      <section className="home-proof" id="company-introduction" aria-labelledby="intro-title">
-        <div className="shell home-intro">
-          <div data-reveal>
-            <p className="eyebrow">About Iconic Security Services Pvt. Ltd.</p>
-            <h2 id="intro-title">Built on Indian Army ethics. Trusted across India.</h2>
-            <p className="home-founder-line">
-              <strong>{companyContact.founder.name}</strong> &middot; {companyContact.founder.title} ({companyContact.founder.experience})
-            </p>
-            <div className="home-regions" aria-label="Regions served">
-              <MapPin size={16} aria-hidden="true" />
-              <span>{companyContact.regions.join(' · ')}</span>
-            </div>
-          </div>
-          <div data-reveal>
-            <p>{companyIntroduction}</p>
-            <div className="home-credential-pills">
-              {companyCredentials.map(({ title }) => (
-                <span key={title}><ShieldCheck size={14} aria-hidden="true" /> {title}</span>
-              ))}
-            </div>
-            <Link className="home-link" to="/about">Read founder’s message &amp; profile <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="shell home-core" aria-labelledby="footprint-title">
-        <div className="home-section-heading" data-reveal>
-          <div>
-            <p className="eyebrow">Where We Operate</p>
-            <h2 id="footprint-title">Our footprint across India</h2>
-            <p>Headquartered in Pune, Maharashtra with active operations across Goa, Uttar Pradesh, Bihar, and Delhi &amp; NCR.</p>
-          </div>
-          <Link className="home-link" to="/clientele">View clientele &amp; sectors <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <div data-reveal>
-          <IndiaPresenceMap />
-        </div>
-      </section>
-
-      <section className="shell home-core" aria-labelledby="differentiators-title">
-        <div className="home-section-heading" data-reveal>
-          <div>
-            <p className="eyebrow">Why Organizations Choose Us</p>
-            <h2 id="differentiators-title">Operational discipline at every post</h2>
-          </div>
-          <Link className="home-link" to="/company-profile">Company profile <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <ul className="home-differentiators">
-          {homeDifferentiators.map(({ title, description }) => (
-            <li key={title} className="diff-card" data-reveal>
-              <CheckCircle2 size={20} aria-hidden="true" />
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="home-principles home-proof" aria-labelledby="principles-title">
+      {/* 7. INTERACTIVE INDIA PRESENCE MAP */}
+      <section className="hp-footprint" aria-labelledby="footprint-title">
         <div className="shell">
-          <p className="eyebrow" data-reveal>Our Methodology</p>
-          <h2 id="principles-title" data-reveal>How we plan your service</h2>
-          <ul>
-            {principles.map(({ title, text, Icon }) => (
-              <li key={title} data-reveal>
-                <span className="principle-icon"><Icon size={22} aria-hidden="true" /></span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+          <div className="hp-section-head">
+            <div>
+              <h2 id="footprint-title">Our footprint across India</h2>
+              <p>Headquartered in Pune, Maharashtra with active hubs across Goa, Uttar Pradesh, Bihar, and Delhi &amp; NCR.</p>
+            </div>
+            <Link className="home-link" to="/clientele">View clientele &amp; sectors <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          </div>
+          <div>
+            <IndiaPresenceMap />
+          </div>
+        </div>
+      </section>
+
+      {/* 8. STICKY-SPLIT OPERATIONAL DISCIPLINE LEDGER */}
+      <section className="hp-discipline" aria-labelledby="differentiators-title">
+        <div className="shell hp-discipline-grid">
+          <div className="hp-discipline-sticky">
+            <h2 id="differentiators-title">Operational discipline at every post</h2>
+            <p>
+              Strict HR screening, post-specific training, 24&times;7 control-room oversight, and unannounced night checks keep every deployment accountable.
+            </p>
+            <div className="hp-discipline-photo">
+              <img
+                src="/images/about/about-operations.jpg"
+                alt="24x7 security operations control room and personnel shift briefing"
+                width="1376"
+                height="768"
+                loading="lazy"
+              />
+            </div>
+            <div className="hp-principles-mini">
+              {principles.map(({ title, text, Icon }) => (
+                <div key={title} className="hp-mini-pillar">
+                  <Icon size={18} aria-hidden="true" />
+                  <div>
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ul className="hp-ledger-list">
+            {homeDifferentiators.map(({ title, description }, index) => (
+              <li key={title} className="hp-ledger-row">
+                <span className="hp-ledger-num">0{index + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="shell home-core" aria-labelledby="industries-title">
-        <div className="home-section-heading" data-reveal>
-          <div>
-            <p className="eyebrow">Sectors We Serve</p>
-            <h2 id="industries-title">Industries we support</h2>
+      {/* 9. SECTORS & RESOURCES */}
+      <section className="hp-sectors" aria-labelledby="industries-title">
+        <div className="shell">
+          <div className="hp-section-head" data-reveal>
+            <div>
+              <h2 id="industries-title">Industries we protect</h2>
+              <p>Serving 250+ corporate houses, plants, banks, institutions, and residential communities nationwide.</p>
+            </div>
+            <Link className="home-link" to="/careers">Careers &amp; recruitment <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
-          <Link className="home-link" to="/clientele">Explore clientele <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <ul className="home-industries" data-reveal>
-          {industriesServed.map((industry) => <li key={industry}>{industry}</li>)}
-        </ul>
-      </section>
+          <ul className="hp-sector-grid" data-reveal>
+            {industriesServed.map((industry) => <li key={industry}>{industry}</li>)}
+          </ul>
 
-      <section className="home-proof" aria-label="Careers and company information">
-        <div className="shell proof-layout">
-          <div data-reveal>
-            <p className="eyebrow">Resources &amp; Recruitment</p>
-            <h2>Careers and company resources</h2>
-            <p>Learn about recruitment standards, explore site planning briefs, or download our company profile.</p>
-            <Link className="home-link" to="/careers">Explore careers <ArrowUpRight size={18} aria-hidden="true" /></Link>
-          </div>
-          <nav className="home-featured home-resource-links" aria-label="Company resources" data-reveal>
-            <Link to="/company-profile">Company profile <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link to="/clientele">Our clientele <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link to="/media">News &amp; media guides <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            <Link to="/services">Complete services directory <ArrowUpRight size={18} aria-hidden="true" /></Link>
+          <nav className="hp-resource-bar" aria-label="Company resources" data-reveal>
+            <Link to="/company-profile"><span>Company profile</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link to="/clientele"><span>Our clientele</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link to="/media"><span>News &amp; media guides</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link to="/careers"><span>Recruitment form</span><ArrowUpRight size={17} aria-hidden="true" /></Link>
           </nav>
         </div>
       </section>
 
-      <section className="home-enquiry" aria-labelledby="enquiry-title">
-        <div className="shell enquiry-layout" data-reveal>
+      {/* 10. CLOSING CONSULTATION STAGE */}
+      <section className="hp-enquiry" aria-labelledby="enquiry-title">
+        <div className="shell hp-enquiry-shell" data-reveal>
           <div>
-            <p className="eyebrow">24&times;7 Operations Desk</p>
-            <h2 id="enquiry-title">Let’s secure and manage your site.</h2>
-            <p>Speak directly with our operations team or prepare a site consultation and quotation brief.</p>
+            <h2 id="enquiry-title">Ready to secure and manage your premises?</h2>
+            <p>
+              Speak directly with our 24&times;7 operations desk in Pune or prepare a consultation and quotation brief for your site.
+            </p>
           </div>
-          <div className="enquiry-actions">
-            <a className="button button-glass" href={companyContact.phoneHref}>
+          <div className="hp-enquiry-actions">
+            <a className="button hp-btn-ghost" href={companyContact.phoneHref}>
               <Phone size={16} aria-hidden="true" /> Call {companyContact.phone}
             </a>
             <Link className="button button-gold" to={consultation.path}>
-              {consultation.title}<ArrowUpRight size={17} aria-hidden="true" />
+              {consultation.title} <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
             <Link className="home-link" to="/quotation">Get a quote <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </div>
