@@ -291,7 +291,7 @@
 }
 .pest-intro-band {
   background: linear-gradient(180deg, #f8faf6 0%, #edf2eb 100%);
-  padding-block: clamp(2.75rem, 6vw, 5.25rem);
+  padding-block: clamp(2.75rem, 6vw, 5.25rem) 0;
   border-bottom: 1px solid var(--detail-rule);
 }
 .pest-intro-grid {
@@ -565,14 +565,174 @@
 .detail-pest .detail-contact {
   background: linear-gradient(135deg, #17352a 0%, #0f241c 100%);
 }
+.detail-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  align-items: center;
+}
+
+/* Pest Proof Strip */
+.pest-proof-strip {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  background: #17352a;
+  color: #f4f7f2;
+  border-top: 1px solid rgba(201, 162, 77, 0.3);
+  border-bottom: 1px solid rgba(201, 162, 77, 0.25);
+}
+.pest-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.pest-proof-grid > div {
+  padding: 1.25rem 1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+.pest-proof-grid > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.pest-proof-grid strong {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+.pest-proof-grid span {
+  display: block;
+  margin-top: .2rem;
+  font-size: .84rem;
+  color: #d6e4da;
+}
+
+/* Before / During / After Transparency Bar */
+.pest-visit-phases {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.pest-visit-phases > div {
+  padding: 1.15rem 1.25rem;
+  border-radius: .8rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(183, 228, 139, 0.22);
+}
+.pest-phase-label {
+  display: inline-block;
+  font-family: var(--heading-font);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .35rem;
+}
+.pest-visit-phases p {
+  font-size: .9rem;
+  line-height: 1.55;
+  color: #e3eee6;
+}
+
+/* Choose a Service 10-Item Pill Selector */
+.pest-offerings-sub {
+  margin-top: .45rem;
+  color: #466155;
+  max-width: 60ch;
+}
+.pest-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: .7rem;
+  margin-bottom: 2rem;
+}
+.pest-choose-pill {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem .95rem;
+  border-radius: .65rem;
+  background: #ffffff;
+  border: 1px solid #cddbd0;
+  border-left: 3px solid #2b5a44;
+  color: #142f24;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(20, 47, 36, 0.04);
+  transition: transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease;
+}
+.pest-choose-pill svg { color: #2b5a44; flex: none; }
+.pest-choose-arrow { margin-left: auto; opacity: .6; transition: transform .2s ease, opacity .2s ease; }
+.pest-choose-pill:hover {
+  transform: translateY(-2px);
+  background: #eff7f1;
+  border-color: #17352a;
+  box-shadow: 0 10px 22px rgba(20, 47, 36, 0.09);
+}
+.pest-choose-pill:hover .pest-choose-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+/* Homes vs Offices & Societies AMC Split */
+.pest-audience-grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.pest-audience-card {
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+  border-radius: 1rem;
+  background: #ffffff;
+  border: 1px solid #cfdcd1;
+  border-top: 3px solid #2b5a44;
+  box-shadow: 0 10px 24px rgba(20, 47, 36, 0.06);
+}
+.pest-audience-card h3 {
+  font-size: 1.25rem;
+  color: #142f24;
+  margin-bottom: .9rem;
+}
+.pest-audience-card ul {
+  display: grid;
+  gap: .6rem;
+}
+.pest-audience-card li {
+  display: flex;
+  align-items: start;
+  gap: .55rem;
+  font-size: .92rem;
+  color: #354f43;
+}
+.pest-audience-card svg { color: #2b5a44; flex: none; margin-top: .2rem; }
+
+.pest-audience-card-dark {
+  background: #17352a;
+  border-color: rgba(201, 162, 77, 0.35);
+  border-top-color: var(--gold);
+  color: #f4f7f2;
+}
+.pest-audience-card-dark h3 { color: #ffffff; }
+.pest-audience-card-dark li { color: #deebe2; }
+.pest-audience-card-dark svg { color: var(--gold); }
 
 @media (max-width: 58rem) {
-  .pest-intro-grid, .pest-step-grid, .pest-sectors-grid, .detail-pest .pest-offering-grid, .detail-pest .detail-photos ul {
+  .pest-intro-grid, .pest-step-grid, .pest-sectors-grid, .detail-pest .pest-offering-grid, .detail-pest .detail-photos ul, .pest-visit-phases, .pest-audience-grid {
     grid-template-columns: 1fr;
+  }
+  .pest-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pest-proof-grid > div {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-inline: 0;
   }
 }
 @media (max-width: 35rem) {
-  .pest-highlights { grid-template-columns: 1fr; }
+  .pest-highlights, .pest-proof-grid { grid-template-columns: 1fr; }
 }
 
 /* Premium Digital Security Command-Center Redesign */

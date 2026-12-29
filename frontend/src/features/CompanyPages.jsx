@@ -210,20 +210,34 @@ function RequestPage({ kind }) {
   const [submitted, setSubmitted] = useState(false);
   const { title, intro, label } = requests[kind];
   const serviceParam = search.get('service');
+  const treatmentParam = search.get('treatment');
   const selectedFromUrl =
     services.find(({ path }) => path === '/services/' + serviceParam)?.title ||
     Object.entries(serviceConsultationData).find(([, data]) => data.slug === serviceParam)?.[0] ||
     '';
 
+  const initialSubServices = (() => {
+    const profile = serviceConsultationData[selectedFromUrl];
+    if (profile && treatmentParam && profile.subServices.includes(treatmentParam)) {
+      return [treatmentParam];
+    }
+    return [];
+  })();
+
   const [selectedService, setSelectedService] = useState(selectedFromUrl);
-  const [selectedSubServices, setSelectedSubServices] = useState([]);
+  const [selectedSubServices, setSelectedSubServices] = useState(initialSubServices);
   const quotation = kind === 'quotation';
 
   useEffect(() => {
     setSelectedService(selectedFromUrl);
-    setSelectedSubServices([]);
+    const profile = serviceConsultationData[selectedFromUrl];
+    if (profile && treatmentParam && profile.subServices.includes(treatmentParam)) {
+      setSelectedSubServices([treatmentParam]);
+    } else {
+      setSelectedSubServices([]);
+    }
     setSubmitted(false);
-  }, [selectedFromUrl, kind]);
+  }, [selectedFromUrl, treatmentParam, kind]);
 
   const activeProfile = serviceConsultationData[selectedService] || null;
   const subServicesList = activeProfile?.subServices || [];

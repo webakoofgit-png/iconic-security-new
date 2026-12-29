@@ -26,6 +26,7 @@ import {
   companyContact,
   facilityBouquet,
   firefightingPackage,
+  pestControlServices,
   qrtProfile,
   securitySpecialties,
   serviceCopy,
@@ -35,6 +36,7 @@ import { serviceDetails } from './serviceDetails';
 import { ServiceStory } from './ServiceStory';
 import { DigitalSecurityView } from './DigitalSecurityView';
 import { SecurityServicesView } from './SecurityServicesView';
+import { PestLifecycleSection } from './PestLifecycleSection';
 import './serviceDetail.css';
 
 function Entries({ items, ordered = false, className }) {
@@ -117,6 +119,27 @@ export function ServiceDetail({ service }) {
                   <strong>100% Certified Protocols</strong>
                   <span>Safe for homes, kitchens, offices &amp; warehouses</span>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="pest-proof-strip">
+            <div className="shell pest-proof-grid">
+              <div>
+                <strong>Govt. Certified</strong>
+                <span>Pest Control &amp; Fumigation (ALP &amp; MBR)</span>
+              </div>
+              <div>
+                <strong>6-Month Warranty</strong>
+                <span>Free re-treatment if pests return</span>
+              </div>
+              <div>
+                <strong>Herbal &amp; Low-Odor</strong>
+                <span>Safe for families, kids, elders &amp; pets</span>
+              </div>
+              <div>
+                <strong>250+ Client Sites</strong>
+                <span>Homes, hotels, hospitals &amp; societies</span>
               </div>
             </div>
           </div>
@@ -212,40 +235,96 @@ export function ServiceDetail({ service }) {
                   );
                 })}
               </ol>
+
+              <div className="pest-visit-phases">
+                <div>
+                  <span className="pest-phase-label">Before the visit</span>
+                  <p>We ask about the pest, property size, and whether infants, elders, pets, or allergies are present so we pick the safest herbal or low-odor plan.</p>
+                </div>
+                <div>
+                  <span className="pest-phase-label">During the visit</span>
+                  <p>A technician inspects entry cracks, drains, and damp corners first, explains the method, and completes most home treatments cleanly in 30–90 minutes.</p>
+                </div>
+                <div>
+                  <span className="pest-phase-label">After the visit</span>
+                  <p>You receive clear hygiene &amp; prevention do&apos;s and don&apos;ts—plus free warranty support if any pest returns during the 6-month written coverage.</p>
+                </div>
+              </div>
             </div>
           </section>
+
+          <PestLifecycleSection enquiry={enquiry} />
 
           <section className="detail-offerings shell" id="offerings" aria-labelledby="detail-offerings-title">
             <div className="pest-section-head">
               <p className="pest-eyebrow pest-eyebrow-dark">Targeted Pest Control</p>
               <h2 id="detail-offerings-title">{focus}</h2>
+              <p className="pest-offerings-sub">Select any of our 10 certified treatments below to book an inspection, or review detailed service scopes.</p>
             </div>
+
+            <div className="pest-choose-grid" aria-label="Choose a pest control service">
+              {pestControlServices.map((treatment) => (
+                <Link
+                  key={treatment}
+                  className="pest-choose-pill"
+                  to={`${enquiry}&${new URLSearchParams({ treatment })}`}
+                >
+                  <CheckCircle2 size={15} aria-hidden="true" />
+                  <span>{treatment}</span>
+                  <ArrowUpRight size={14} aria-hidden="true" className="pest-choose-arrow" />
+                </Link>
+              ))}
+            </div>
+
             <Entries items={offerings} className="detail-offering-list pest-offering-grid" />
           </section>
 
           <section className="pest-sectors-band" aria-labelledby="pest-sectors-title">
-            <div className="shell pest-sectors-grid">
-              <div className="pest-sectors-card">
-                <p className="pest-eyebrow">Where We Operate</p>
-                <h2 id="pest-sectors-title">Properties &amp; annual contracts</h2>
-                <p>
-                  Customized one-time treatments and Annual Maintenance Contracts (AMC) scheduled around your operating hours and occupancy.
-                </p>
-                <ul className="pest-property-list">
-                  {[
-                    'Residences, Apartments & Housing Societies',
-                    'Warehouses & Stored Grain Facilities',
-                    'Commercial Complexes & IT Offices',
-                    'Hotels, Resorts & Restaurants',
-                    'Hospitals, Hostels & Industrial Sites',
-                    'Pre- & Post-Construction Anti-Termite Sites',
-                  ].map((sector) => (
-                    <li key={sector}><CheckCircle2 size={16} aria-hidden="true" /><span>{sector}</span></li>
-                  ))}
-                </ul>
+            <div className="shell">
+              <div className="pest-sectors-grid">
+                <div className="pest-sectors-card">
+                  <p className="pest-eyebrow">Where We Operate</p>
+                  <h2 id="pest-sectors-title">Properties &amp; annual contracts</h2>
+                  <p>
+                    Customized one-time treatments and Annual Maintenance Contracts (AMC) scheduled around your operating hours and occupancy.
+                  </p>
+                  <ul className="pest-property-list">
+                    {[
+                      'Residences, Apartments & Housing Societies',
+                      'Warehouses & Stored Grain Facilities',
+                      'Commercial Complexes & IT Offices',
+                      'Hotels, Resorts & Restaurants',
+                      'Hospitals, Hostels & Industrial Sites',
+                      'Pre- & Post-Construction Anti-Termite Sites',
+                    ].map((sector) => (
+                      <li key={sector}><CheckCircle2 size={16} aria-hidden="true" /><span>{sector}</span></li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pest-sectors-visual">
+                  <img src="/images/pest-inspection.webp" alt="Technician inspecting kitchen plumbing lines for pest entry points" loading="lazy" decoding="async" />
+                </div>
               </div>
-              <div className="pest-sectors-visual">
-                <img src="/images/pest-inspection.webp" alt="Technician inspecting kitchen plumbing lines for pest entry points" loading="lazy" decoding="async" />
+
+              <div className="pest-audience-grid">
+                <article className="pest-audience-card">
+                  <h3>For Homes &amp; Apartments</h3>
+                  <ul>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>One-time targeted treatment for specific pest issues</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>General pest prevention every 3–4 months</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Pre- &amp; post-construction termite protection for flats &amp; villas</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Herbal &amp; low-odor options safe for kitchens, children, and pets</span></li>
+                  </ul>
+                </article>
+                <article className="pest-audience-card pest-audience-card-dark">
+                  <h3>For Offices, Restaurants &amp; Societies (AMC)</h3>
+                  <ul>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Fixed monthly or quarterly visits tailored to operating hours</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Documented service reports after each visit for FSSAI &amp; client audits</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Tamper-safe rodent bait station plans for kitchens &amp; warehouses</span></li>
+                    <li><CheckCircle2 size={16} aria-hidden="true" /><span>Society-wide mosquito control, ALP/MBR fumigation &amp; weed management</span></li>
+                  </ul>
+                </article>
               </div>
             </div>
           </section>
@@ -469,10 +548,25 @@ export function ServiceDetail({ service }) {
       <section className="detail-contact" aria-labelledby="detail-contact-title">
         <div className="shell">
           <div>
-            <h2 id="detail-contact-title">Discuss your site requirements</h2>
-            <p>{service.description} Call <strong>{companyContact.phone}</strong> or submit your site brief online.</p>
+            <h2 id="detail-contact-title">
+              {theme === 'pest' ? 'Pests bothering your home or premises?' : 'Discuss your site requirements'}
+            </h2>
+            {theme === 'pest' ? (
+              <p>
+                Call <strong>+91 8180903634</strong> or email <strong>iconicgroup360@gmail.com</strong> — Shivam Apartment Office No. 103, 1st Floor, Opp. Manipal Hospital, Kharadi, Pune 411014.
+              </p>
+            ) : (
+              <p>{service.description} Call <strong>{companyContact.phone}</strong> or submit your site brief online.</p>
+            )}
           </div>
-          <Link className="button button-gold" to={enquiry}>{consultation.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <div className="detail-contact-actions">
+            {theme === 'pest' && (
+              <a className="button" href="tel:+918180903634">
+                <Phone size={16} aria-hidden="true" /> Call 8180903634
+              </a>
+            )}
+            <Link className="button button-gold" to={enquiry}>{consultation.title}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
         </div>
       </section>
     </article>
