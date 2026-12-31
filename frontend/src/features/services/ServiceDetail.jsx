@@ -525,6 +525,21 @@ export function ServiceDetail({ service }) {
         </section>
       )}
 
+      {theme === 'pest' && (
+        <section className="pest-logo-band" aria-label="Iconic Pest Control Services division emblem">
+          <div className="shell pest-logo-card">
+            <img
+              src="/images/pest%20control/pest%205.jpeg"
+              alt="Iconic Pest Control Services — Iconic Security Services Pvt. Ltd. (Pest Control Division)"
+              width="1600"
+              height="467"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </section>
+      )}
+
       {eventPhotos && (
         <section className="detail-event-photos" aria-labelledby="detail-event-photos-title">
           <div className="shell">

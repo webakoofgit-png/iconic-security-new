@@ -538,6 +538,27 @@
 /* Pest 3-Photo Field Gallery & Contact */
 .detail-pest .detail-photos {
   padding-top: var(--detail-pad);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+.pest-logo-band {
+  padding-block: 1rem clamp(2.25rem, 4.5vw, 3.5rem);
+}
+.pest-logo-card {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.35rem, 3vw, 2.25rem) clamp(1.25rem, 4vw, 3rem);
+  background: #ffffff;
+  border: 1px solid #d5e0d7;
+  border-top: 3px solid #2b5a44;
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+.pest-logo-card img {
+  display: block;
+  width: min(100%, 44rem);
+  height: auto;
+  aspect-ratio: 1600 / 467;
+  object-fit: contain;
 }
 .detail-pest .detail-photos ul {
   grid-template-columns: repeat(3, minmax(0, 1fr));
