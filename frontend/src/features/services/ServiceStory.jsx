@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './serviceStory.css';
@@ -24,6 +25,7 @@ export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scrol
   const hoverVideo = useRef(null);
   const [comparison, setComparison] = useState(50);
   const [hoverPlaying, setHoverPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
 
   useLayoutEffect(() => {
     if (videoSrc && videoMode === 'hover') {
@@ -122,10 +124,19 @@ export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scrol
     return () => media.revert();
   }, [theme, videoSrc, videoMode]);
 
-  function startHoverVideo() {
+  async function startHoverVideo() {
     const video = hoverVideo.current;
     if (!video) return;
-    video.play().then(() => setHoverPlaying(true)).catch(() => {});
+    video.muted = isMuted;
+    video.volume = 1;
+    try {
+      await video.play();
+      setHoverPlaying(true);
+    } catch {
+      video.muted = true;
+      setIsMuted(true);
+      video.play().then(() => setHoverPlaying(true)).catch(() => {});
+    }
   }
 
   function stopHoverVideo() {
@@ -138,8 +149,29 @@ export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scrol
   function toggleHoverVideo() {
     const video = hoverVideo.current;
     if (!video) return;
+    if (!video.paused && video.muted) {
+      video.muted = false;
+      video.volume = 1;
+      setIsMuted(false);
+      return;
+    }
     if (video.paused) startHoverVideo();
     else stopHoverVideo();
+  }
+
+  function toggleAudio(event) {
+    event.stopPropagation();
+    const video = hoverVideo.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    if (!nextMuted) {
+      video.volume = 1;
+      if (video.paused) {
+        video.play().then(() => setHoverPlaying(true)).catch(() => {});
+      }
+    }
+    setIsMuted(nextMuted);
   }
 
   if (videoSrc && videoMode === 'hover') {
@@ -156,15 +188,26 @@ export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scrol
         <video
           ref={hoverVideo}
           src={videoSrc}
-          muted
+          muted={isMuted}
           loop
           playsInline
           preload="auto"
           aria-label={title + ' preview video'}
         />
-        <span className="story-hover-cue" aria-hidden="true">
-          {hoverPlaying ? 'Playing' : 'Hover to play video'}
-        </span>
+        <div className="story-video-controls">
+          <button
+            type="button"
+            className="story-audio-toggle"
+            onClick={toggleAudio}
+            aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+          >
+            {isMuted ? <VolumeX size={15} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
+            <span>{isMuted ? 'Click for Audio' : 'Sound On'}</span>
+          </button>
+          <span className="story-hover-cue" aria-hidden="true">
+            {hoverPlaying ? 'Playing' : 'Hover or click to play with audio'}
+          </span>
+        </div>
       </section>
     );
   }
@@ -173,7 +216,7 @@ export function ServiceStory({ theme, image, video: videoSrc, videoMode = 'scrol
     return (
       <section ref={section} id={theme + '-walkthrough'} className="service-story story-video" aria-label={title + ' video walkthrough'}>
         <div ref={stage} className="story-stage">
-          <video src={videoSrc} muted playsInline controls preload="auto" aria-label={title + ' walkthrough'} />
+          <video src={videoSrc} playsInline controls preload="auto" aria-label={title + ' walkthrough'} />
         </div>
       </section>
     );

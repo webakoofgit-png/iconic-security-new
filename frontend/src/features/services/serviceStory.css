@@ -34,22 +34,45 @@
   transform: scale(1.08);
   will-change: transform, opacity;
 }
-.story-hover-cue {
+.story-video-controls {
   position: absolute;
   left: clamp(1rem, 4vw, 3rem);
   bottom: 1.25rem;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+.story-hover-cue,
+.story-audio-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
   padding: .45rem .9rem;
   border-radius: 99rem;
-  background: rgba(11, 31, 53, 0.8);
+  background: rgba(11, 31, 53, 0.84);
   color: #ffffff;
-  border: 1px solid rgba(201, 162, 77, 0.5);
+  border: 1px solid rgba(201, 162, 77, 0.55);
   font-size: .8rem;
   font-weight: 600;
   letter-spacing: .04em;
   backdrop-filter: blur(8px);
+}
+.story-hover-cue {
   pointer-events: none;
   transition: opacity .25s ease;
 }
+.story-audio-toggle {
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.story-audio-toggle:hover {
+  background: rgba(20, 47, 36, 0.94);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.story-audio-toggle svg { color: var(--gold); flex: none; }
 .story-video-hover.is-playing .story-hover-cue {
   opacity: 0;
 }
