@@ -45,7 +45,7 @@
 
 .plc-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: .7rem;
 }
 
@@ -170,12 +170,13 @@
   object-fit: contain;
 }
 
-.plc-frame-fly {
-  background: #f9f6ef;
-  aspect-ratio: 16 / 10;
+.plc-frame-diagram {
+  background: #ffffff;
+  aspect-ratio: 4 / 3;
 }
-.plc-frame-fly img {
-  margin-top: -27%;
+.plc-frame-diagram img {
+  height: 100%;
+  object-fit: contain;
 }
 
 .plc-frame-rodent {

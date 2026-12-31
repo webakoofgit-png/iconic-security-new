@@ -29,6 +29,7 @@ import {
   pestControlServices,
   qrtProfile,
   securitySpecialties,
+  serviceConsultationData,
   serviceCopy,
   transportLogistics,
 } from '../clientCopy';
@@ -553,7 +554,7 @@ export function ServiceDetail({ service }) {
             </h2>
             {theme === 'pest' ? (
               <p>
-                Call <strong>+91 8180903634</strong> or email <strong>iconicgroup360@gmail.com</strong> — Shivam Apartment Office No. 103, 1st Floor, Opp. Manipal Hospital, Kharadi, Pune 411014.
+                Call <strong>+91 8180903634</strong> or email <strong>{serviceConsultationData['Pest Control'].email}</strong> — Shivam Apartment Office No. 103, 1st Floor, Opp. Manipal Hospital, Kharadi, Pune 411014.
               </p>
             ) : (
               <p>{service.description} Call <strong>{companyContact.phone}</strong> or submit your site brief online.</p>

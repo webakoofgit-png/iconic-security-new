@@ -380,7 +380,7 @@ export const serviceConsultationData = {
     tagline: 'Quality you can trust · Govt. Certified Pest control & Fumigation agency',
     phone: '+91 8180903634',
     phoneHref: 'tel:+918180903634',
-    email: 'iconicgroup360@gmail.com',
+    email: 'iconicpestcontrolservices@gmail.com',
     address: 'Shivam Apartment Office no 103, 1st floor, Opp Manipal Hospital, Kharadi, Pune 411014',
     summary:
       'Government-certified pest control and ALP/MBR fumigation treatments backed by experienced technicians, herbal & eco-friendly options, and a 6-month written warranty.',
